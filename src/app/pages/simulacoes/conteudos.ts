@@ -62,6 +62,22 @@ export const ASSUNTOS: Assunto[] = [
         icone: ['M3 8h6M3 16h6', 'M9 5h4a7 7 0 0 1 0 14H9z', 'M20 12h2'],
         variante: 'warn',
       },
+      {
+        titulo: 'Somadores',
+        descricao: 'Meio somador, somador completo e somador de 2 e 4 bits em cascata: clique nos bits e acompanhe o vai-um. Com exercícios.',
+        rota: '/logica/somadores',
+        tipo: { texto: 'simulador', variante: 'a' },
+        icone: ['M12 5v14M5 12h14'],
+        variante: 'warn',
+      },
+      {
+        titulo: 'Circuitos combinacionais',
+        descricao: 'Multiplexador, demultiplexador, decodificador e display de 7 segmentos (BCD): mude as entradas e veja o circuito de portas. Com exercícios.',
+        rota: '/logica/combinacionais',
+        tipo: { texto: 'simulador', variante: 'a' },
+        icone: ['M4 6h6l4 6h6', 'M4 18h6l4-6'],
+        variante: 'warn',
+      },
     ],
   },
   {
