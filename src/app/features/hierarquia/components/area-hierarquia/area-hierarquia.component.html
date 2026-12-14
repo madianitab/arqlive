@@ -1,0 +1,78 @@
+@if (sim.modo() === 'exercicios') {
+  <app-quiz-exercicios [perguntas]="perguntas"></app-quiz-exercicios>
+} @else {
+  <div class="viz">
+    <section>
+      <div class="viz-label">Capacidade: T = M × N</div>
+      @if (sim.cap(); as c) {
+        <div class="viz-stats">
+          <os-stat label="Células (N = 2^A)" [value]="c.celulas.toLocaleString('pt-BR')" [hint]="'2^' + sim.bitsEndereco()"></os-stat>
+          <os-stat label="Capacidade" [value]="sim.capTexto()" [hint]="c.bits.toLocaleString('pt-BR') + ' bits'" [accent]="true"></os-stat>
+        </div>
+        <p class="conta">T = {{ c.celulas.toLocaleString('pt-BR') }} células × {{ c.bitsPorCelula }} bits = {{ c.bits.toLocaleString('pt-BR') }} bits = <b>{{ c.bytes.toLocaleString('pt-BR') }} bytes</b>.</p>
+        <p class="dica">Um endereço de 32 bits com células de 1 byte alcança 4 GiB; um de 64 bits, teoricamente 16 EiB.</p>
+      } @else {
+        <p class="erro" role="alert">{{ sim.erroCap() }}</p>
+      }
+    </section>
+
+    <section>
+      <div class="viz-label">Memória de acesso não aleatório: TN = TA + N ÷ R</div>
+      @if (sim.erroTN()) {
+        <p class="erro" role="alert">{{ sim.erroTN() }}</p>
+      } @else {
+        <p class="conta">TN = {{ num(sim.tempoAcesso(), 3) }} + {{ sim.megabits() }} Mb ÷ {{ sim.mbps() }} Mbps = {{ num(sim.tempoAcesso(), 3) }} + {{ num(sim.megabits() / sim.mbps(), 3) }} = <b>{{ num(sim.tn(), 3) }} s</b></p>
+        <p class="dica">Na memória de acesso aleatório o tempo de acesso é o mesmo para qualquer posição; em fita ou disco depende de onde o cabeçote está.</p>
+      }
+    </section>
+
+    <section>
+      <div class="viz-label">Tempo médio de acesso na hierarquia</div>
+      @if (sim.hierarquia(); as h) {
+        <div class="viz-stats">
+          <os-stat label="Tempo médio" [value]="ns(h.tempoMedio)" hint="com a hierarquia" [accent]="true"></os-stat>
+          <os-stat label="Sem hierarquia" [value]="ns(h.tempoSemHierarquia)" [hint]="'todo acesso no ' + h.niveis[h.niveis.length - 1].nome"></os-stat>
+        </div>
+        <table class="tab">
+          <thead><tr><th>Nível</th><th>Tempo</th><th>Acessos que chegam</th><th>Resolvidos aqui</th></tr></thead>
+          <tbody>
+            @for (n of h.niveis; track n.nome) {
+              <tr>
+                <td class="nome">{{ n.nome }}</td><td>{{ ns(n.tempo) }}</td><td>{{ pct(n.chegam) }}</td>
+                <td><span class="barra"><i [style.width.%]="barra(n.resolvidos)"></i></span> {{ pct(n.resolvidos) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        <p class="dica">Tempo médio = t₁ + falha₁ × (t₂ + falha₂ × t₃). Uma taxa de acerto alta na cache faz a memória grande e lenta parecer rápida.</p>
+      } @else {
+        <p class="erro" role="alert">{{ sim.erroNiveis() }}</p>
+      }
+      <table class="tab niveis">
+        <thead><tr><th>Nível</th><th>Tecnologia</th><th>Capacidade típica</th><th>Velocidade</th></tr></thead>
+        <tbody>
+          @for (t of tipos; track t.nivel) {
+            <tr><td class="nome">{{ t.nivel }}</td><td>{{ t.tecnologia }}</td><td>{{ t.capacidade }}</td><td class="est">{{ '★'.repeat(t.velocidade) }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="viz-label">Memória DDR: largura de banda</div>
+      @if (sim.erroDDR()) {
+        <p class="erro" role="alert">{{ sim.erroDDR() }}</p>
+      } @else {
+        <p class="conta">{{ sim.clockMHz() }} MHz × 2 (subida e descida do clock) = <b>{{ sim.mts() }} MT/s</b>; × 8 bytes (barramento de 64 bits) = <b>{{ mbs(sim.banda()) }}</b>.</p>
+      }
+      <table class="tab">
+        <thead><tr><th>Geração</th><th>Ano</th><th>Tensão</th><th>MT/s</th><th>Banda</th></tr></thead>
+        <tbody>
+          @for (g of geracoes; track g.nome) {
+            <tr><td class="nome">{{ g.nome }}</td><td>{{ g.ano }}</td><td>{{ g.tensao }}</td><td>{{ g.mts }}</td><td>{{ mbs(g.banda) }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  </div>
+}

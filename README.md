@@ -10,8 +10,11 @@ O **Laboratório** (`#/simulacoes`) mostra os módulos agrupados por assunto, na
 |---|---|
 | Níveis da máquina | Sistema multinível |
 | CPU | Componentes da CPU |
-| Memória | Hierarquia de memória · Cache |
+| Memória | Cache |
 | Barramentos | Endereço, dados e controle · Tipos de barramento |
+| Barramentos | Tipos de barramento (arbitração centralizada e distribuída, dedicado × multiplexado, transferência em bloco e temporização síncrona × assíncrona; modo Exercícios) | `#/barramentos/tipos` | `src/app/features/barramentos` |
+| CPU | Arquiteturas de processador (a mesma atribuição traduzida para pilha, acumulador, memória–memória, registrador–memória e registrador–registrador, com contagem de instruções e de acessos à memória; RISC × CISC com T = N × CPI × t; modo Exercícios) | `#/cpu/arquiteturas` | `src/app/features/arquiteturas` |
+| CPU | Paralelismo avançado (emissão superescalar em ordem/fora de ordem × VLIW com NOPs, condição de corrida em `contador = contador + 1` com e sem trava, granularidade das tarefas com overhead e balanceamento; modo Exercícios) | `#/cpu/paralelismo` | `src/app/features/paralelismo` |
 
 **Lógica digital** (novo assunto, vem logo depois dos níveis da máquina): no módulo *Portas lógicas* o aluno escreve uma expressão (`A & B | !C`, `A NAND B`, `A ^ B`…, até 6 variáveis) ou monta pela tabela-verdade, vê o circuito em SVG (clica nas entradas e os fios acendem), a tabela-verdade, o diagrama de temporização, o circuito refeito só com NAND ou só com NOR e a expressão simplificada (Quine–McCluskey). O modo *Exercícios* traz perguntas conferidas automaticamente (contextos como alarme e portão, De Morgan, simplificação). O componente de exercícios é compartilhado (`features/comum`) e será reaproveitado pelos próximos módulos.
 
@@ -25,6 +28,11 @@ Módulos prontos:
 | Lógica digital | Circuitos combinacionais (multiplexador 2:1 e 4:1, demultiplexador 1:4, decodificador 2→4 e 3→8, conversor BCD → display de 7 segmentos; circuito de portas de cada saída; modo Exercícios) | `#/logica/combinacionais` | `src/app/features/logica` |
 | Lógica digital | Circuitos sequenciais (flip-flop D, lâmpada com Q' em D, contador de 2 bits, registrador de 4 bits com load, semáforo, fechadura 1→3→2 e contador de estacionamento: pulso de clock, diagrama de estados, equações dos flip-flops D e tabela de transição; modo Exercícios) | `#/logica/sequenciais` | `src/app/features/logica` |
 | Memória | Cache (mapeamento direto, associativo por conjunto e totalmente associativo; endereço dividido em tag/índice/offset; FIFO e LRU; falhas compulsória, capacidade e conflito; taxa de acerto e tempo médio de acesso; modo Exercícios) | `#/memoria/cache` | `src/app/features/memoria` |
+| Barramentos | Endereço, dados e controle (ciclo de leitura e de escrita em memória ou E/S, sinal por sinal, com ciclos de espera; largura do barramento de dados, acessos por instrução e banda; modo Exercícios) | `#/barramentos/ciclo` | `src/app/features/barramentos` |
+| Memória | Hierarquia de memória (capacidade T = M × N e bits de endereço; tempo de transferência TN = TA + N/R; tempo médio de acesso em cache, RAM e SSD com taxas de acerto; largura de banda da DDR; modo Exercícios) | `#/memoria/hierarquia` | `src/app/features/hierarquia` |
+| CPU | GPU e CUDA (grid, bloco, thread e warp na soma de vetores; divergência de warp; CPU × GPU com custo de lançamento e transferência; latência escondida por warps; modo Exercícios) | `#/cpu/gpu` | `src/app/features/gpu` |
+| Barramentos | Entrada e saída (E/S programada, por interrupção e DMA em linhas do tempo da UCP com ciclos livres; roubo de ciclo e configurações do DMA; quadro da transmissão serial assíncrona; modo Exercícios) | `#/barramentos/es` | `src/app/features/es` |
+| CPU | Pipeline e paralelismo (5 estágios IF/ID/EX/MEM/WB em diagrama de ciclos; hazards de dados e de controle, forwarding, load-use, flush; fórmulas K·M·t × (K+M−1)·t; multicore com a parte sequencial; modo Exercícios) | `#/cpu/pipeline` | `src/app/features/cpu` |
 | CPU | Ciclo de instrução (busca, decodificação e execução em micro-operações, com programas fixos) | `#/cpu/ciclo` (o endereço antigo `#/assembly/ciclo` redireciona) | `src/app/features/assembly/ciclo` |
 | Assembly | Executor Assembly (executa e mostra o resultado e o C++ equivalente, sem registradores, com `for` e `while`) | `#/assembly/executor` | `src/app/features/assembly/executor` |
 | Assembly | Tradutor C → Assembly (escreve em C/C++ e vê o Assembly simplificado correspondente) | `#/assembly/tradutor` | `src/app/features/assembly/tradutor` |

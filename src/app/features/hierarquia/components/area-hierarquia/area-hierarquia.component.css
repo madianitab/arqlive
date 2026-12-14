@@ -1,0 +1,9 @@
+.conta { font-size: 14px; margin: 4px 0; }
+.erro { color: var(--err); font-size: 13px; }
+.tab { border-collapse: collapse; font-family: var(--f-mono); font-size: 13px; margin: 10px 0; }
+.tab th, .tab td { border: 1px solid var(--line); padding: 4px 12px; text-align: right; }
+.tab thead th { color: var(--text-3); font-size: 12px; }
+.tab td.nome { text-align: left; font-family: inherit; }
+.tab td.est { color: var(--a); letter-spacing: 2px; text-align: left; }
+.barra { display: inline-block; width: 90px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; vertical-align: middle; margin-right: 6px; }
+.barra i { display: block; height: 100%; background: var(--a); }

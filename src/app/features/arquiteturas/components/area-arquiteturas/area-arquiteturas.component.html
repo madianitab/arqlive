@@ -1,0 +1,42 @@
+@if (sim.modo() === 'exercicios') {
+  <app-quiz-exercicios [perguntas]="perguntas"></app-quiz-exercicios>
+} @else {
+  <div class="viz">
+    <section>
+      <div class="viz-label">{{ sim.expressao() }}</div>
+      @if (sim.erro()) {
+        <p class="erro" role="alert">{{ sim.erro() }}</p>
+      } @else {
+        <div class="cartoes">
+          @for (p of sim.programas(); track p.arquitetura) {
+            <div class="cartao" [class.melhor]="p.acessosMemoria === sim.menorAcessos()">
+              <div class="cab">{{ sim.nome(p.arquitetura) }}</div>
+              <ol class="codigo">
+                @for (i of p.instrucoes; track $index) { <li><code>{{ i.texto }}</code></li> }
+              </ol>
+              <div class="rodape"><span>{{ p.total }} {{ p.total > 1 ? 'instruções' : 'instrução' }}</span><span>{{ p.acessosMemoria }} {{ p.acessosMemoria > 1 ? 'acessos' : 'acesso' }} à memória</span></div>
+            </div>
+          }
+        </div>
+        <p class="dica">A pilha tem código compacto (usada na JVM e no WebAssembly); o acumulador é simples (microcontroladores); na registrador–registrador a memória só é acessada por LOAD e STORE, e o hardware fica mais simples e rápido.</p>
+      }
+    </section>
+
+    <section>
+      <div class="viz-label">RISC × CISC: T = N × CPI × t</div>
+      @if (sim.erroMaquinas()) {
+        <p class="erro" role="alert">{{ sim.erroMaquinas() }}</p>
+      } @else if (sim.tempos().length) {
+        <table class="tab">
+          <thead><tr><th>Máquina</th><th>Instruções</th><th>CPI</th><th>Tempo</th></tr></thead>
+          <tbody>
+            @for (m of sim.tempos(); track m.nome) {
+              <tr><td class="nome">{{ m.nome }}</td><td>{{ m.instrucoes.toLocaleString('pt-BR') }}</td><td>{{ m.cpi }}</td><td class="ok">{{ tempo(m.tempoUs) }}</td></tr>
+            }
+          </tbody>
+        </table>
+        <p class="dica">O CISC faz mais por instrução e precisa de menos delas, com CPI maior; o RISC usa mais instruções simples, com CPI menor. O desempenho depende dos três fatores: número de instruções, CPI e frequência.</p>
+      }
+    </section>
+  </div>
+}

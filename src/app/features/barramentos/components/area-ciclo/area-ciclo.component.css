@@ -1,0 +1,9 @@
+.sinais { border-collapse: separate; border-spacing: 2px; font-family: var(--f-mono); font-size: 13px; }
+.sinais th { font-weight: 600; color: var(--text-3); text-align: center; padding: 2px 0; min-width: 60px; }
+.sinais th.nome { text-align: left; color: var(--text); min-width: 120px; padding-right: 10px; white-space: nowrap; }
+.sinais td { height: 28px; min-width: 60px; text-align: center; border-radius: 4px; background: var(--a-soft); color: var(--a); font-weight: 700; }
+.sinais td.livre { background: transparent; color: var(--text-3); font-weight: 400; }
+.sinais td.ativo { background: color-mix(in srgb, var(--ok) 22%, var(--surface)); color: var(--ok); }
+.passos { margin: 12px 0 0; padding-left: 20px; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.passos b { font-family: var(--f-mono); color: var(--a); margin-right: 6px; }
+.erro { color: var(--err); font-size: 13px; }

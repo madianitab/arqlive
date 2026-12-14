@@ -1,0 +1,14 @@
+.cadeia { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; }
+.arbitro { padding: 8px 12px; border-radius: 6px; background: var(--text-2); color: var(--surface); font-size: 13px; font-weight: 600; }
+.seta { color: var(--text-3); font-family: var(--f-mono); }
+.disp { display: inline-flex; flex-direction: column; align-items: center; padding: 6px 14px; border: 1px solid var(--line); border-radius: 6px; font-family: var(--f-mono); font-weight: 700; color: var(--text-3); min-width: 56px; }
+.disp small { font-size: 10px; font-weight: 400; }
+.disp.pede { border-color: var(--warn); color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, var(--surface)); }
+.disp.mestre { border-color: var(--a); color: var(--a); background: var(--a-soft); }
+.conta { font-size: 14px; margin: 6px 0; }
+.erro { color: var(--err); font-size: 13px; }
+.tab { border-collapse: collapse; font-family: var(--f-mono); font-size: 13px; margin: 8px 0; }
+.tab th, .tab td { border: 1px solid var(--line); padding: 4px 12px; text-align: right; }
+.tab thead th { color: var(--text-3); font-size: 12px; }
+.tab td.nome { text-align: left; }
+.tab td.ok { color: var(--a); font-weight: 700; }

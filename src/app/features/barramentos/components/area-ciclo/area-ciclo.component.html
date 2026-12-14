@@ -1,0 +1,46 @@
+@if (sim.modo() === 'exercicios') {
+  <app-quiz-exercicios [perguntas]="perguntas"></app-quiz-exercicios>
+} @else {
+  <div class="viz">
+    <section>
+      <div class="viz-label">Ciclo de {{ sim.operacao() === 'leitura' ? 'leitura' : 'escrita' }}</div>
+      @if (sim.ciclo(); as c) {
+        <div class="viz-stats">
+          <os-stat label="Ciclos de clock" [value]="c.ciclos" [hint]="sim.esperas() + ' de espera'"></os-stat>
+          <os-stat label="Duração" [value]="fmt(c.ciclos * sim.nsPorCiclo())" unit="ns" [hint]="sim.clockMHz() + ' MHz'"></os-stat>
+        </div>
+        <div class="viz-scroll">
+          <table class="sinais">
+            <thead><tr><th class="nome">Sinal</th>@for (n of sim.colunas(); track n) { <th>T{{ n }}</th> }</tr></thead>
+            <tbody>
+              @for (s of c.sinais; track s.nome) {
+                <tr>
+                  <th class="nome" scope="row">{{ s.nome }}</th>
+                  @for (v of s.valores; track $index) { <td [class.livre]="!v" [class.ativo]="v === '1'">{{ v || '—' }}</td> }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <ol class="passos">
+          @for (p of c.passos; track $index) { <li><b>T{{ $index + 1 }}</b> {{ p }}</li> }
+        </ol>
+      } @else {
+        <p class="erro" role="alert">{{ sim.erro() }}</p>
+      }
+    </section>
+
+    <section>
+      <div class="viz-label">Largura do barramento e desempenho</div>
+      @if (sim.erroLargura()) {
+        <p class="erro" role="alert">{{ sim.erroLargura() }}</p>
+      } @else {
+        <div class="viz-stats">
+          <os-stat label="Acessos por instrução" [value]="sim.acessos()" [hint]="sim.bitsInstrucao() + ' bits em ' + sim.larguraDados() + ' bits'"></os-stat>
+          <os-stat label="Banda máxima" [value]="sim.banda()" unit="MB/s" hint="largura × clock ÷ 8" [accent]="true"></os-stat>
+        </div>
+        <p class="dica">Com dados de 8 bits e instruções de 16, cada instrução precisa de 2 acessos à memória. Aumentar a largura ou o clock aumenta a banda, mas nem todo dispositivo acompanha altas velocidades.</p>
+      }
+    </section>
+  </div>
+}

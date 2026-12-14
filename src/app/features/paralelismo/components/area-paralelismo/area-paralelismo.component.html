@@ -1,0 +1,81 @@
+@if (sim.modo() === 'exercicios') {
+  <app-quiz-exercicios [perguntas]="perguntas"></app-quiz-exercicios>
+} @else {
+  <div class="viz">
+    @switch (sim.experimento()) {
+      @case ('emissao') {
+        <section>
+          <div class="viz-label">Programa</div>
+          <ol class="prog">
+            @for (i of sim.programa; track $index) {
+              <li><code>{{ i.nome }}</code>@if (i.deps.length) { <span class="dep">depende de {{ i.deps.length === 1 ? 'I' + (i.deps[0]! + 1) : 'I' + (i.deps[0]! + 1) + ' e I' + (i.deps[1]! + 1) }}</span> }</li>
+            }
+          </ol>
+        </section>
+        @if (sim.erroEmissao()) {
+          <p class="erro" role="alert">{{ sim.erroEmissao() }}</p>
+        } @else {
+          <section>
+            <div class="viz-label">Ciclos de emissão (largura {{ sim.largura() }})</div>
+            <div class="cartoes">
+              @for (e of sim.emissao(); track e.id) {
+                <div class="cartao">
+                  <div class="cab">{{ e.nome }}</div>
+                  <ol class="codigo">
+                    @for (c of e.res.ciclos; track $index) {
+                      <li><span class="n">{{ $index + 1 }}</span>
+                        @for (x of c; track $index) { <code [class.nop]="x === 'NOP'">{{ x }}</code> }
+                      </li>
+                    }
+                  </ol>
+                  <div class="rodape"><span>{{ e.res.total }} ciclos · IPC {{ num(e.res.ipc) }}</span><span>{{ e.res.vagasVazias }} vagas vazias</span></div>
+                </div>
+              }
+            </div>
+            <p class="dica">O ganho é limitado pelas dependências (caminho crítico). No VLIW as vagas sem instrução viram NOP, e o código fica maior.</p>
+          </section>
+        }
+      }
+      @case ('corrida') {
+        @if (sim.erroCorrida()) {
+          <p class="erro" role="alert">{{ sim.erroCorrida() }}</p>
+        }
+        @if (sim.corrida(); as c) {
+          <section>
+            <div class="viz-label">contador = contador + 1 em {{ sim.threads() }} threads ({{ sim.trava() ? 'com trava' : 'sem trava' }})</div>
+            <table class="tab">
+              <thead><tr><th>Valor final</th><th>Intercalações</th></tr></thead>
+              <tbody>
+                @for (v of c.valores; track v) {
+                  <tr><td [class.ok]="v === sim.threads()" [class.erro]="v !== sim.threads()">{{ v }}</td><td>{{ c.contagem[v] }} de {{ c.totalIntercalacoes }}</td></tr>
+                }
+              </tbody>
+            </table>
+            <p class="dica">O valor correto seria {{ sim.threads() }}. Cada thread faz LOAD, ADD e STORE; sem trava, os passos se misturam e atualizações se perdem.</p>
+          </section>
+          <section>
+            <div class="viz-label">Uma intercalação com o menor resultado</div>
+            <ol class="prog">
+              @for (p of c.exemplo; track $index) { <li><code>{{ p.passo }}</code><span class="dep">contador = {{ p.contador }}</span></li> }
+            </ol>
+          </section>
+        }
+      }
+      @case ('granularidade') {
+        @if (sim.erroGran()) {
+          <p class="erro" role="alert">{{ sim.erroGran() }}</p>
+        }
+        @if (sim.gran(); as g) {
+          <section>
+            <div class="viz-label">Resultado</div>
+            <table class="tab">
+              <thead><tr><th>Serial</th><th>Paralelo</th><th>Speedup</th><th>Eficiência</th><th>Tarefas por núcleo</th></tr></thead>
+              <tbody><tr><td>{{ num(g.tempoSerial) }} ms</td><td class="ok">{{ num(g.tempoParalelo) }} ms</td><td>{{ num(g.speedup) }}×</td><td>{{ num(g.eficiencia * 100) }}%</td><td>{{ g.tarefasPorNucleo }}</td></tr></tbody>
+            </table>
+            <p class="dica">Poucas tarefas desbalanceiam os núcleos (o mais carregado define o tempo); tarefas demais somam overhead de criação e sincronização.</p>
+          </section>
+        }
+      }
+    }
+  </div>
+}

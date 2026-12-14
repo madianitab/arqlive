@@ -1,0 +1,76 @@
+@if (sim.modo() === 'exercicios') {
+  <app-quiz-exercicios [perguntas]="perguntas"></app-quiz-exercicios>
+} @else {
+  <div class="viz">
+    @if (sim.resultado(); as r) {
+      <div class="viz-stats">
+        <os-stat label="Ciclos" [value]="r.totalCiclos" [hint]="'ideal: ' + r.ciclosIdeais + ' · sem pipeline: ' + r.ciclosSemPipeline"></os-stat>
+        <os-stat label="CPI" [value]="cpi()" hint="ciclos por instrução"></os-stat>
+        <os-stat label="Bolhas" [value]="r.bolhasDados + r.bolhasControle" [hint]="'dados ' + r.bolhasDados + ' · controle ' + r.bolhasControle"></os-stat>
+        <os-stat label="Ganho" [value]="ganho() + '×'" hint="contra não usar pipeline" [accent]="true"></os-stat>
+      </div>
+
+      <section>
+        <div class="viz-label">Diagrama do pipeline</div>
+        <div class="viz-scroll">
+          <table class="gantt">
+            <thead>
+              <tr><th class="ins">Instrução</th>@for (c of sim.colunas(); track c) { <th>{{ c }}</th> }</tr>
+            </thead>
+            <tbody>
+              @for (l of r.linhas; track $index; let i = $index) {
+                <tr>
+                  <th class="ins" scope="row"><span class="num">I{{ i + 1 }}</span> {{ l.instrucao.texto }}</th>
+                  @for (c of sim.colunas(); track c) {
+                    <td [attr.data-c]="l.ciclos[c - 1] ?? ''" [class.vazio]="!l.ciclos[c - 1]">{{ rotulo(l.ciclos[c - 1]) }}</td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="legenda"><span class="k" data-c="espera">•</span> espera (bolha de dados) <span class="k" data-c="flush">✕</span> flush ou parada por desvio</p>
+        @for (l of r.linhas; track $index; let i = $index) {
+          @if (l.dependeDe !== null) {
+            <p class="nota">I{{ i + 1 }} espera {{ l.bolhasDados }} ciclo{{ l.bolhasDados > 1 ? 's' : '' }}: depende de I{{ l.dependeDe + 1 }}{{ sim.forwarding() ? ' (load-use: o dado só existe depois do MEM)' : ' (sem forwarding, o dado só está pronto no WB)' }}.</p>
+          }
+          @if (l.bolhasControle) {
+            <p class="nota">I{{ i + 1 }} entra {{ l.bolhasControle }} ciclos mais tarde: {{ sim.desvio() === 'parar' ? 'o pipeline esperou o desvio ser resolvido no EX.' : 'o desvio foi tomado e as instruções buscadas por engano sofreram flush.' }}</p>
+          }
+        }
+      </section>
+    } @else {
+      <p class="erro" role="alert">{{ sim.erro() }}</p>
+    }
+
+    <section>
+      <div class="viz-label">Tempo com e sem pipeline</div>
+      <div class="formula">
+        <label>K (estágios) <input class="form-control n" type="number" min="1" [value]="sim.k()" (input)="sim.k.set(numero($any($event.target).value, 1))" /></label>
+        <label>M (instruções) <input class="form-control n" type="number" min="1" [value]="sim.m()" (input)="sim.m.set(numero($any($event.target).value, 1))" /></label>
+        <label>t (ns por ciclo) <input class="form-control n" type="number" min="1" [value]="sim.t()" (input)="sim.t.set(numero($any($event.target).value, 1))" /></label>
+      </div>
+      <p class="conta">Sem pipeline: K × M × t = {{ sim.k() }} × {{ sim.m() }} × {{ sim.t() }} = <b>{{ sim.tSem() }} ns</b></p>
+      <p class="conta">Com pipeline: (K + M − 1) × t = ({{ sim.k() }} + {{ sim.m() }} − 1) × {{ sim.t() }} = <b>{{ sim.tCom() }} ns</b></p>
+      <p class="conta">Ganho: <b>{{ ganhoFormula() }}×</b> (no limite, com muitas instruções, o ganho tende a K).</p>
+    </section>
+
+    <section>
+      <div class="viz-label">Multicore: mais núcleos = mais desempenho?</div>
+      <div class="formula">
+        <label>Fração paralelizável
+          <select class="form-control n" aria-label="Fração paralelizável" [value]="sim.paralelo()" (change)="sim.paralelo.set(+$any($event.target).value)">
+            @for (p of [0.3, 0.5, 0.8, 0.95]; track p) { <option [value]="p" [selected]="p === sim.paralelo()">{{ p * 100 }}%</option> }
+          </select>
+        </label>
+      </div>
+      <table class="tab">
+        <thead><tr><th>Núcleos</th><th>Tempo (de 100)</th><th>Ganho</th></tr></thead>
+        <tbody>
+          @for (l of sim.tabelaNucleos(); track l.nucleos) { <tr><td>{{ l.nucleos }}</td><td>{{ fmt(l.tempo) }}</td><td>{{ fmt(l.ganho) }}×</td></tr> }
+        </tbody>
+      </table>
+      <p class="dica">Tempo = parte sequencial + parte paralela ÷ núcleos. A parte sequencial limita o ganho, por maior que seja o número de núcleos.</p>
+    </section>
+  </div>
+}
