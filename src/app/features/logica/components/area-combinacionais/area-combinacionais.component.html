@@ -1,0 +1,62 @@
+@if (sim.modo() === 'exercicios') {
+  <app-quiz-exercicios [perguntas]="perguntas"></app-quiz-exercicios>
+} @else {
+  <div class="viz">
+    <div class="viz-stats">
+      <os-stat label="Entradas" [value]="entradasBinario()" [hint]="'em decimal: ' + sim.numeroEntradas()"></os-stat>
+      <os-stat label="Saídas acesas" [value]="ehDisplay() ? (sim.segmentos() || 'nenhuma') : textoAcesas()" [hint]="ehDisplay() ? 'segmentos' : ''" [accent]="true"></os-stat>
+    </div>
+
+    <section>
+      <div class="viz-label">Entradas</div>
+      <div class="linha-bits">
+        @for (e of sim.entradas(); track e.nome) {
+          <div class="ent">
+            <span class="rot">{{ e.nome }}</span>
+            <button type="button" class="bit" [class.on]="e.valor === 1" [attr.aria-label]="e.nome + ' = ' + e.valor + ' (clique para mudar)'" (click)="sim.alternar(e.nome)">{{ e.valor }}</button>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section>
+      <div class="viz-label">{{ ehDisplay() ? 'Display' : 'Saídas' }}</div>
+      @if (ehDisplay()) {
+        <svg class="seg7" viewBox="0 0 60 100" role="img" [attr.aria-label]="'Display mostrando os segmentos ' + (sim.segmentos() || 'nenhum')">
+          @for (s of segmentosForma; track s.nome) {
+            <path [attr.d]="s.d" [class.on]="sim.segmentos().includes(s.nome)"></path>
+          }
+        </svg>
+      }
+      <div class="lampadas">
+        @for (s of sim.saidas(); track s.nome; let i = $index) {
+          <button type="button" class="lamp" [class.on]="s.valor === 1" [class.sel]="sim.saidaSel() === i" (click)="sim.escolherSaida(i)" [attr.aria-label]="'Saída ' + s.nome + ' = ' + s.valor + ' (clique para ver o circuito)'">
+            <span class="luz"></span>
+            <span class="nome">{{ s.nome }}</span>
+          </button>
+        }
+      </div>
+    </section>
+
+    <section>
+      <div class="viz-label">Circuito da saída {{ sim.saidaAtual().nome }}</div>
+      <div class="sub">{{ sim.saidaAtual().nome }} = <code>{{ sim.saidaAtual().expr }}</code></div>
+      <app-desenho-circuito [circuito]="sim.saidaAtual().circuito" [valores]="sim.saidaAtual().valores" [rotuloSaida]="sim.saidaAtual().nome" (alternar)="sim.alternar($event)"></app-desenho-circuito>
+      @if (saidasMuitas()) { <p class="dica">Clique em outra saída (as luzes acima) para ver o circuito dela.</p> }
+    </section>
+
+    <section>
+      <div class="viz-label">Tabela da função</div>
+      <div class="viz-scroll">
+        <table class="tab">
+          <thead><tr><th>Entradas</th><th>Resultado</th></tr></thead>
+          <tbody>
+            @for (l of sim.bloco().funcao; track $index; let i = $index) {
+              <tr [class.atual]="i === sim.linha()"><td>{{ l.condicao }}</td><td>{{ l.resultado }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+}
