@@ -1,0 +1,74 @@
+@if (sim.modo() === 'exercicios') {
+  <app-quiz-exercicios [perguntas]="perguntas"></app-quiz-exercicios>
+} @else {
+  <div class="viz">
+    <section>
+      <div class="viz-label">Kernel soma&lt;&lt;&lt;{{ sim.lancamento()?.blocos ?? '?' }}, {{ sim.tpb() }}&gt;&gt;&gt;</div>
+      @if (sim.lancamento(); as l) {
+        <div class="viz-stats">
+          <os-stat label="Blocos" [value]="l.blocos" hint="ceil(N ÷ threads por bloco)"></os-stat>
+          <os-stat label="Threads" [value]="l.threadsTotais" [hint]="l.ociosas + ' sem trabalho'"></os-stat>
+          <os-stat label="Warps" [value]="l.warpsTotais" [hint]="l.warpsPorBloco + ' por bloco'"></os-stat>
+        </div>
+        <div class="grid">
+          @for (b of blocos(); track b) {
+            <div class="bloco">
+              <div class="bt">Bloco {{ b }}</div>
+              <div class="ths">
+                @for (t of doBloco(b); track t.local) {
+                  <div class="th" [class.off]="!t.ativa" [attr.data-w]="t.warp % 2" [title]="'blockIdx ' + t.bloco + ', threadIdx ' + t.local">
+                    <span class="g">{{ t.global }}</span>
+                    <span class="s">{{ t.ativa ? sim.a()[t.global] + '+' + sim.b()[t.global] : '—' }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+        <p class="conta">Cada thread calcula <code>i = blockIdx.x × blockDim.x + threadIdx.x</code> e, se <code>i &lt; N</code>, faz <code>C[i] = A[i] + B[i]</code>. O número grande de cada caixa é o <b>i</b>.</p>
+        <p class="conta">C = [{{ sim.c().join(', ') }}]</p>
+      } @else {
+        <p class="erro" role="alert">{{ sim.erroKernel() }}</p>
+      }
+    </section>
+
+    <section>
+      <div class="viz-label">Divergência: as 32 threads de um warp</div>
+      <div class="warp">
+        @for (c of sim.warp().caminhos; track $index) { <span class="w" [attr.data-c]="c">{{ c }}</span> }
+      </div>
+      <p class="conta">O warp gasta <b>{{ sim.warp().passos }}</b> passo{{ sim.warp().passos > 1 ? 's' : '' }} (um por caminho) e aproveita <b>{{ pct(sim.warp().eficiencia) }}</b> das posições: com caminhos diferentes, as threads de um caminho esperam as do outro.</p>
+    </section>
+
+    <section>
+      <div class="viz-label">CPU × GPU</div>
+      <div class="viz-stats">
+        <os-stat label="CPU" [value]="ns(sim.tempos().cpu)" hint="8 núcleos, 1 ns por operação"></os-stat>
+        <os-stat label="GPU" [value]="ns(sim.tempos().gpu)" [hint]="'lançamento ' + ns(sim.tempos().gpuLancamento) + ' · transferência ' + ns(sim.tempos().gpuTransferencia) + ' · cálculo ' + ns(sim.tempos().gpuComputo)" [accent]="sim.tempos().vencedor === 'GPU'"></os-stat>
+        <os-stat label="Vence" [value]="sim.tempos().vencedor" [hint]="fator(sim.tempos().ganho)"></os-stat>
+      </div>
+      <table class="tab">
+        <thead><tr><th>Elementos</th><th>CPU</th><th>GPU</th><th>Vence</th></tr></thead>
+        <tbody>
+          @for (l of sim.tabela(); track l.n) {
+            <tr><td>{{ l.n.toLocaleString('pt-BR') }}</td><td>{{ ns(l.cpu) }}</td><td>{{ ns(l.gpu) }}</td><td [class.gpu]="l.vencedor === 'GPU'">{{ l.vencedor }} ({{ fator(l.ganho) }})</td></tr>
+          }
+        </tbody>
+      </table>
+      <p class="dica">Com poucos dados, o lançamento e a transferência custam mais que o cálculo. Processamento rápido não significa aplicação rápida. A GPU compensa com muitas operações independentes e semelhantes.</p>
+    </section>
+
+    <section>
+      <div class="viz-label">Escondendo a latência da memória</div>
+      @if (sim.erroLatencia()) {
+        <p class="erro" role="alert">{{ sim.erroLatencia() }}</p>
+      } @else {
+        <div class="viz-stats">
+          <os-stat label="Unidade ocupada" [value]="pct(sim.util())" [hint]="sim.warps() + ' warp(s)'" [accent]="sim.util() >= 1"></os-stat>
+          <os-stat label="Warps para 100%" [value]="sim.necessarios()" hint="(cálculo + espera) ÷ cálculo"></os-stat>
+        </div>
+        <p class="dica">Enquanto um warp espera a memória, a GPU executa outro. Mais warps escondem a latência.</p>
+      }
+    </section>
+  </div>
+}

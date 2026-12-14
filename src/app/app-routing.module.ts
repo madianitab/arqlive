@@ -12,6 +12,9 @@ import { HomeCombinacionaisComponent } from './features/logica/components/home-c
 import { HomeSequenciaisComponent } from './features/logica/components/home-sequenciais/home-sequenciais.component';
 import { HomeCacheComponent } from './features/memoria/components/home-cache/home-cache.component';
 import { HomeHierarquiaComponent } from './features/hierarquia/components/home-hierarquia/home-hierarquia.component';
+import { HomeGpuComponent } from './features/gpu/components/home-gpu/home-gpu.component';
+import { HomeESComponent } from './features/es/components/home-es/home-es.component';
+import { HomePipelineComponent } from './features/cpu/components/home-pipeline/home-pipeline.component';
 import { HomePortasComponent } from './features/logica/components/home-portas/home-portas.component';
 import { HomeAssemblyComponent } from './features/assembly/simulador/components/home-assembly/home-assembly.component';
 
@@ -23,6 +26,9 @@ const routes: Routes = [
   // Lógica digital
   { path: 'logica/portas', component: HomePortasComponent },
   { path: 'memoria/hierarquia', component: HomeHierarquiaComponent },
+  { path: 'cpu/gpu', component: HomeGpuComponent },
+  { path: 'barramentos/es', component: HomeESComponent },
+  { path: 'cpu/pipeline', component: HomePipelineComponent },
   { path: 'memoria/cache', component: HomeCacheComponent },
   { path: 'logica/somadores', component: HomeSomadoresComponent },
   { path: 'logica/combinacionais', component: HomeCombinacionaisComponent },

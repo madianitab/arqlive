@@ -95,6 +95,13 @@ export const ASSUNTOS: Assunto[] = [
     icone: ['M7 7h10v10H7z', 'M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4'],
     modulos: [
       {
+        titulo: 'GPU e CUDA',
+        descricao: 'Grid, bloco, thread e warp na soma de vetores, divergência, quando a GPU compensa e como ela esconde a latência. Com exercícios.',
+        rota: '/cpu/gpu',
+        tipo: SIMULADOR,
+        icone: ['M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],
+      },
+      {
         titulo: 'Componentes da CPU',
         descricao: 'UC, ULA, registradores, decodificador, clock e barramento interno, cada um com uma mini simulação.',
         tipo: SIMULADOR,
@@ -107,6 +114,13 @@ export const ASSUNTOS: Assunto[] = [
         tipo: SIMULADOR,
         icone: ['M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4', 'M9 12h6M12 9v6'],
         variante: 'info',
+      },
+      {
+        titulo: 'Pipeline e paralelismo',
+        descricao: 'Cinco estágios, hazards de dados e de controle, forwarding, flush, e as fórmulas de pipeline e multicore. Com exercícios.',
+        rota: '/cpu/pipeline',
+        tipo: SIMULADOR,
+        icone: ['M3 6h12M6 12h12M9 18h12'],
       },
     ],
   },
@@ -142,6 +156,14 @@ export const ASSUNTOS: Assunto[] = [
     icone: ['M3 7h18M3 12h18M3 17h18', 'M7 4v16M17 4v16'],
     variante: 'warn',
     modulos: [
+      {
+        titulo: 'Entrada e saída',
+        descricao: 'E/S programada, por interrupção e DMA lado a lado, roubo de ciclo e o quadro da transmissão serial. Com exercícios.',
+        rota: '/barramentos/es',
+        tipo: SIMULADOR,
+        icone: ['M4 12h12M12 7l5 5-5 5', 'M20 5v14'],
+        variante: 'warn',
+      },
       {
         titulo: 'Endereço, dados e controle',
         descricao: 'Leitura e escrita animadas entre CPU, memória e E/S, sinal por sinal, acompanhando o clock.',
