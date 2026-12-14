@@ -70,6 +70,14 @@ export const ASSUNTOS: Assunto[] = [
         icone: ['M12 5v14M5 12h14'],
         variante: 'warn',
       },
+      {
+        titulo: 'Circuitos combinacionais',
+        descricao: 'Multiplexador, demultiplexador, decodificador e display de 7 segmentos (BCD): mude as entradas e veja o circuito de portas. Com exercícios.',
+        rota: '/logica/combinacionais',
+        tipo: { texto: 'simulador', variante: 'a' },
+        icone: ['M4 6h6l4 6h6', 'M4 18h6l4-6'],
+        variante: 'warn',
+      },
     ],
   },
   {

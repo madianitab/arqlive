@@ -8,6 +8,7 @@ import { ExerciciosAssemblyComponent } from './features/assembly/exercicios/comp
 import { TradutorCComponent } from './features/assembly/tradutor/components/tradutor-c/tradutor-c.component';
 import { HomeCicloComponent } from './features/assembly/ciclo/components/home-ciclo/home-ciclo.component';
 import { HomeSomadoresComponent } from './features/logica/components/home-somadores/home-somadores.component';
+import { HomeCombinacionaisComponent } from './features/logica/components/home-combinacionais/home-combinacionais.component';
 import { HomePortasComponent } from './features/logica/components/home-portas/home-portas.component';
 import { HomeAssemblyComponent } from './features/assembly/simulador/components/home-assembly/home-assembly.component';
 
@@ -19,6 +20,7 @@ const routes: Routes = [
   // Lógica digital
   { path: 'logica/portas', component: HomePortasComponent },
   { path: 'logica/somadores', component: HomeSomadoresComponent },
+  { path: 'logica/combinacionais', component: HomeCombinacionaisComponent },
 
   // CPU
   { path: 'cpu/ciclo', component: HomeCicloComponent },

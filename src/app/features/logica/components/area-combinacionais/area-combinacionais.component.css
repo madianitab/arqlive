@@ -1,0 +1,22 @@
+.linha-bits { display: flex; flex-wrap: wrap; gap: 12px; }
+.ent { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.rot { font: 700 12px var(--f-mono); color: var(--text-3); }
+.bit { width: 40px; height: 40px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--text-2); font: 700 18px var(--f-mono); cursor: pointer; }
+.bit:hover { border-color: var(--a); }
+.bit.on { background: var(--a); border-color: var(--a); color: #fff; }
+.lampadas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.lamp { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; color: var(--text-2); min-width: 52px; }
+.lamp:hover { border-color: var(--a); }
+.lamp.sel { border-color: var(--text-2); }
+.lamp .luz { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--text-3); background: var(--surface); }
+.lamp.on .luz { background: var(--a); border-color: var(--a); box-shadow: 0 0 8px var(--a); }
+.lamp .nome { font: 700 12px var(--f-mono); }
+.seg7 { width: 90px; height: auto; display: block; margin-bottom: 6px; }
+.seg7 path { fill: var(--line); }
+.seg7 path.on { fill: var(--a); }
+.sub { font-size: 13px; color: var(--text-3); margin-bottom: 4px; }
+.sub code { color: var(--text); word-break: break-word; }
+.tab { border-collapse: collapse; font-family: var(--f-mono); font-size: 13px; }
+.tab th, .tab td { border: 1px solid var(--line); padding: 4px 12px; text-align: left; }
+.tab thead th { color: var(--text-3); font-size: 12px; }
+.tab tr.atual td { background: var(--a-soft); color: var(--a); font-weight: 700; }
