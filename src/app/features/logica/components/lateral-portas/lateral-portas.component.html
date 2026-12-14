@@ -1,0 +1,51 @@
+<div class="sim-config">
+  @if (sim.modo() === 'simular') {
+    <os-panel title="Expressão">
+      <input class="form-control expr" type="text" spellcheck="false" autocomplete="off" aria-label="Expressão booleana"
+             [ngModel]="sim.expr()" (ngModelChange)="sim.definirExpr($event)" placeholder="ex.: A & !B | C" />
+      @if (erro()) { <p class="erro" role="alert">{{ erro() }}</p> }
+      <p class="hint">Operadores: <code>&amp;</code> E · <code>|</code> OU · <code>!</code> NÃO · <code>^</code> XOR · <code>NAND</code>, <code>NOR</code>, <code>XNOR</code> · parênteses. Também vale <code>A'</code> para NÃO A.</p>
+    </os-panel>
+
+    <os-panel title="Exemplos">
+      <select class="form-control" aria-label="Exemplo" [ngModel]="sim.exemplo()" (ngModelChange)="sim.carregarExemplo($event)">
+        @if (!sim.exemplo()) { <option value="">(sua expressão)</option> }
+        @for (g of grupos; track g) {
+          <optgroup [label]="g">
+            @for (e of exemplosDo(g); track e.id) { <option [value]="e.id">{{ e.nome }}</option> }
+          </optgroup>
+        }
+      </select>
+    </os-panel>
+
+    <os-panel title="Montar pela tabela-verdade">
+      <p class="hint">Escolha quantas variáveis e clique nas saídas da tabela: a expressão é escrita sozinha (soma de produtos).</p>
+      <div class="nvars" role="group" aria-label="Número de variáveis">
+        @for (n of nVariaveis; track n) {
+          <button type="button" class="nv" (click)="sim.novaTabela(n)">{{ n }} variável{{ n > 1 ? 'is' : '' }}</button>
+        }
+      </div>
+    </os-panel>
+
+    <os-panel title="Teoremas" [collapsible]="true" [openInit]="false">
+      <p class="hint">Clique para ver a expressão no circuito e, depois, simplifique.</p>
+      @for (g of gruposTeorema; track g) {
+        <div class="tgrupo">{{ g }}</div>
+        @for (t of teoremasDo(g); track t.nome) {
+          <button type="button" class="teorema" (click)="sim.definirExpr(t.esquerda)">
+            <span class="tn">{{ t.nome }}</span>
+            <code>{{ t.esquerda }} = {{ t.direita }}</code>
+          </button>
+        }
+      }
+    </os-panel>
+  }
+
+  <os-panel title="Portas e operadores" [collapsible]="true" [openInit]="sim.modo() === 'exercicios'">
+    <table class="ref">
+      @for (p of portas; track p.tipo) {
+        <tr><th scope="row">{{ p.nome }}</th><td><code>{{ p.operador }}</code></td><td>1 quando {{ p.quando }}</td></tr>
+      }
+    </table>
+  </os-panel>
+</div>

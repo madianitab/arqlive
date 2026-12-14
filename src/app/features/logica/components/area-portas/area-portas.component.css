@@ -1,0 +1,38 @@
+.viz { gap: 22px; }
+.expr-linha { margin: 0 0 8px; font-size: 14px; color: var(--text-2); }
+.expr-linha code { font-family: var(--f-mono); font-size: 15px; color: var(--text); }
+.circuito { padding: 14px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); overflow-x: auto; }
+.dica { margin: 8px 0 0; font-size: 12.5px; color: var(--text-3); }
+.vazio { padding: 24px; text-align: center; color: var(--text-3); }
+
+.tv { border-collapse: separate; border-spacing: 3px; font-family: var(--f-mono); }
+.tv th { padding: 4px 14px; font-size: 12px; font-weight: 700; color: var(--text-3); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-xs); }
+.tv th.saida { color: var(--a); }
+.tv td { min-width: 44px; padding: 0; text-align: center; font-size: 13px; color: var(--text-2); background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-xs); height: 30px; }
+.tv td.um { color: var(--text); font-weight: 700; }
+.tv tbody tr { cursor: pointer; }
+.tv tbody tr:hover td { border-color: var(--a-line); }
+.tv tr.atual td { background: var(--a-soft); border-color: var(--a); }
+.tv td.saida.um { color: var(--a-deep); }
+.troca { width: 100%; height: 100%; border: none; background: none; font: inherit; font-weight: inherit; color: inherit; cursor: pointer; }
+.troca:hover { background: var(--a-glow); }
+
+.simp { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); font-size: 14px; color: var(--text-2); }
+.simp p { margin: 0 0 6px; }
+.simp code { font-family: var(--f-mono); color: var(--text); }
+.q-btn {
+  font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; cursor: pointer;
+  border: 1px solid var(--a); border-radius: var(--r-sm); background: var(--a); color: #fff;
+}
+.q-btn:hover { background: var(--a-hover); }
+
+.onda { display: block; width: 100%; height: auto; font-family: var(--f-mono); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+.onda .grade { stroke: var(--line-soft); stroke-width: 1; }
+.onda .atual { fill: var(--a-soft); }
+.onda .linha { fill: none; stroke: var(--text-2); stroke-width: 2; stroke-linejoin: round; }
+.onda .linha.saida { stroke: var(--a); }
+.onda .nome { font-size: 12px; font-weight: 700; fill: var(--text-3); }
+.onda .nome.saida { fill: var(--a); }
+.uni { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.q-btn.leve { background: var(--surface); color: var(--a); border-color: var(--a-line); }
+.q-btn.leve:hover { background: var(--a-soft); }

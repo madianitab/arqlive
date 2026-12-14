@@ -1,0 +1,95 @@
+@if (sim.modo() === 'exercicios') {
+  <app-quiz-exercicios [perguntas]="perguntas"></app-quiz-exercicios>
+} @else {
+  <div class="viz">
+    @if (ok(); as r) {
+      <div class="viz-stats">
+        <os-stat label="Variáveis" [value]="r.circuito.variaveis.length"></os-stat>
+        <os-stat label="Portas" [value]="r.portas"></os-stat>
+        <os-stat label="Camadas" [value]="r.atraso" hint="atraso, em portas"></os-stat>
+        <os-stat label="Saída" [value]="sim.saida() ?? '-'" [accent]="sim.saida() === 1"></os-stat>
+      </div>
+
+      <section>
+        <div class="viz-label">Circuito</div>
+        <p class="expr-linha">S = <code>{{ r.texto }}</code></p>
+        <div class="circuito">
+          <app-desenho-circuito [circuito]="r.circuito" [valores]="sim.valoresNos()" (alternar)="sim.alternar($event)"></app-desenho-circuito>
+        </div>
+        <p class="dica">Clique nas entradas para trocar entre 0 e 1: os fios e as portas com valor 1 acendem.</p>
+      </section>
+
+      <section>
+        <div class="viz-label">Tabela-verdade</div>
+        <div class="viz-scroll">
+          <table class="tv" aria-label="Tabela-verdade">
+            <thead>
+              <tr>
+                @for (v of r.circuito.variaveis; track v) { <th scope="col">{{ v }}</th> }
+                <th scope="col" class="saida">S</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (l of r.tabela; track $index) {
+                <tr [class.atual]="$index === sim.linhaAtual()" (click)="sim.escolherLinha($index)">
+                  @for (b of l.entradas; track $index) { <td [class.um]="b === 1">{{ b }}</td> }
+                  <td class="saida" [class.um]="l.saida === 1">
+                    <button type="button" class="troca" [attr.aria-label]="'Saída da linha ' + ($index + 1) + ' = ' + l.saida + ' (clique para trocar)'"
+                            (click)="sim.alternarSaida($index); $event.stopPropagation()">{{ l.saida }}</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="dica">Clique numa linha para colocar essas entradas no circuito. Clique na saída para trocar o valor: a expressão passa a ser a soma de produtos da nova tabela.</p>
+      </section>
+
+      @if (ondas(); as o) {
+        <section>
+          <div class="viz-label">Diagrama de temporização</div>
+          <div class="viz-scroll">
+            <svg class="onda" [attr.viewBox]="'0 0 ' + o.largura + ' ' + o.altura" [style.maxWidth.px]="o.largura * 1.5" role="img" aria-label="Diagrama de temporização das entradas e da saída">
+              <rect class="atual" [attr.x]="o.X0 + sim.linhaAtual() * o.W" [attr.y]="0" [attr.width]="o.W" [attr.height]="o.altura"></rect>
+              @for (x of o.grade; track $index) { <line class="grade" [attr.x1]="x" [attr.x2]="x" y1="0" [attr.y2]="o.altura"></line> }
+              @for (s of o.sinais; track $index) {
+                <text class="nome" [class.saida]="s.saida" x="36" [attr.y]="s.yTexto" text-anchor="end">{{ s.nome }}</text>
+                <path class="linha" [class.saida]="s.saida" [attr.d]="s.d"></path>
+              }
+            </svg>
+          </div>
+          <p class="dica">Cada coluna é uma combinação de entradas (a mesma ordem da tabela-verdade); a saída S mostra o resultado de cada uma.</p>
+        </section>
+      }
+
+      @if (sim.universais().length) {
+        <section>
+          <div class="viz-label">Portas universais</div>
+          <div class="simp">
+            <p>Qualquer circuito pode ser refeito só com NAND ou só com NOR:</p>
+            @for (u of sim.universais(); track u.alvo) {
+              <p class="uni"><b>Só {{ u.alvo }}:</b> {{ u.portas }} porta{{ u.portas === 1 ? '' : 's' }} <button type="button" class="q-btn leve" (click)="sim.definirExpr(u.texto)">Ver no circuito</button></p>
+            }
+          </div>
+        </section>
+      }
+
+      @if (sim.simplificacao(); as s) {
+        <section>
+          <div class="viz-label">Simplificação</div>
+          @if (s.jaSimples) {
+            <p class="simp">Esta expressão já está simples: não há um circuito com menos portas que faça a mesma função.</p>
+          } @else {
+            <div class="simp">
+              <p>Dá para fazer a mesma função com menos portas: de <b>{{ s.portasAntes }}</b> para <b>{{ s.portasDepois }}</b>.</p>
+              <p>S = <code>{{ s.texto }}</code></p>
+              <button type="button" class="q-btn" (click)="sim.usarSimplificada()"><i class="fa-solid fa-wand-magic-sparkles"></i> Usar a expressão simplificada</button>
+            </div>
+          }
+        </section>
+      }
+    } @else {
+      <p class="vazio">{{ dica() }}</p>
+    }
+  </div>
+}

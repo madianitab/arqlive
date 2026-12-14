@@ -1,0 +1,41 @@
+:host { display: block; }
+.viz { gap: 14px; }
+.quiz-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.q-btn {
+  font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); color: var(--text);
+}
+.q-btn:hover { border-color: var(--a); color: var(--a); }
+.q-btn.primario { background: var(--a); border-color: var(--a); color: #fff; }
+.q-btn.primario:hover { background: var(--a-hover); color: #fff; }
+.q-link { border: none; background: none; padding: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; color: var(--a); }
+
+.perg { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); padding: 12px 14px; display: grid; gap: 8px; }
+.perg[data-estado="ok"] { border-color: var(--ok); }
+.perg[data-estado="err"] { border-color: var(--err); }
+.perg-enun { margin: 0; font-size: 14px; color: var(--text); }
+.perg-ctx {
+  margin: 0; padding: 8px 10px; overflow-x: auto; font-family: var(--f-mono); font-size: 12.5px;
+  background: var(--surface-2); border: 1px solid var(--line-soft); border-radius: var(--r-sm); color: var(--text);
+}
+.perg-resp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.perg-resp input[type="text"] {
+  font: inherit; font-family: var(--f-mono); font-size: 13px; padding: 5px 8px; width: min(100%, 280px);
+  border: 1px solid var(--line); border-radius: var(--r-xs); background: var(--surface); color: var(--text);
+}
+.perg-resp input[type="text"]:focus { outline: none; border-color: var(--a); box-shadow: var(--ring); }
+.perg[data-estado="ok"] input[type="text"] { border-color: var(--ok); background: var(--ok-soft); }
+.perg[data-estado="err"] input[type="text"] { border-color: var(--err); background: var(--err-soft); }
+.unid { font-size: 13px; color: var(--text-2); }
+.opcoes { display: grid; gap: 4px; }
+.opcao { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text); cursor: pointer; }
+.perg-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.sel { font-size: 13px; font-weight: 700; }
+.sel.ok { color: var(--ok-deep, var(--ok)); }
+.sel.err { color: var(--err-deep, var(--err)); }
+.perg-dica { margin: 0; padding: 8px 10px; border-radius: var(--r-sm); background: var(--a-soft); font-size: 13px; color: var(--text); }
+.perg-ref { margin: 0; font-size: 13px; color: var(--text-2); }
+.perg-ref code { font-family: var(--f-mono); color: var(--ok-deep, var(--ok)); }
+
+.perg-resp input.amplo { width: min(100%, 520px); }
+.perg-dica.err { background: var(--err-soft); color: var(--err-deep, var(--err)); }

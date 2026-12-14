@@ -1,0 +1,34 @@
+@let d = desenho();
+<svg class="circ" [attr.viewBox]="'0 0 ' + d.largura + ' ' + d.altura" [style.maxWidth.px]="d.largura * 1.5" role="img" aria-label="Circuito lógico">
+  @for (f of d.fios; track $index) {
+    <path class="fio" [class.on]="f.valor === 1" [attr.d]="f.d"></path>
+  }
+
+  @for (p of d.portas; track p.id) {
+    <g class="porta" [class.on]="p.valor === 1" [attr.transform]="'translate(' + p.x + ' ' + p.y + ')'">
+      <path [attr.d]="p.caminho"></path>
+      @if (p.bolhaX !== null) { <circle [attr.cx]="p.bolhaX" [attr.cy]="p.h / 2" r="5"></circle> }
+      @if (p.rotulo) { <text class="rot" [attr.x]="20" [attr.y]="p.h / 2 + 3.5">{{ p.rotulo }}</text> }
+    </g>
+  }
+
+  @for (e of d.entradas; track e.id) {
+    <g class="entrada" [class.on]="e.valor === 1" [class.fixa]="e.constante || !interativo()"
+       [attr.transform]="'translate(' + e.x + ' ' + e.y + ')'"
+       [attr.role]="e.constante || !interativo() ? null : 'button'" [attr.tabindex]="e.constante || !interativo() ? null : 0"
+       [attr.aria-label]="e.constante ? null : 'Entrada ' + e.nome + ' = ' + e.valor + ' (clique para mudar)'"
+       (click)="!e.constante && interativo() && alternar.emit(e.nome)"
+       (keydown.enter)="!e.constante && interativo() && tecla($event, e.nome)"
+       (keydown.space)="!e.constante && interativo() && tecla($event, e.nome)">
+      <rect width="28" height="28" rx="6"></rect>
+      <text class="valor" x="14" y="19">{{ e.valor }}</text>
+      @if (e.nome) { <text class="nome" x="14" y="-5">{{ e.nome }}</text> }
+    </g>
+  }
+
+  <g class="lampada" [class.on]="d.lampada.valor === 1" [attr.transform]="'translate(' + d.lampada.x + ' ' + d.lampada.y + ')'">
+    <circle r="11"></circle>
+    <text class="valor" y="4">{{ d.lampada.valor }}</text>
+    <text class="nome" y="-17">{{ rotuloSaida() }}</text>
+  </g>
+</svg>

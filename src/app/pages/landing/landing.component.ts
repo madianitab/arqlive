@@ -57,7 +57,7 @@ type SceneKind = 'zoom' | 'slideX' | 'slideUp';
       <section class="scene" data-i="0">
         <div class="scene-inner">
           <h1 class="hero-title">Arq<b>Live</b><span class="cursor"></span></h1>
-          <p class="hero-tagline">o computador, <em>por dentro</em>.<br>níveis da máquina, CPU, memória, barramentos e assembly: simule e pratique.</p>
+          <p class="hero-tagline">o computador, <em>por dentro</em>.<br>níveis da máquina, lógica digital, CPU, memória, barramentos e assembly: simule e pratique.</p>
           <div class="hero-cta">
             <os-button variant="p" size="lg" [glow]="true" (click)="go('/simulacoes')">Explorar o laboratório</os-button>
           </div>
