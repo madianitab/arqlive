@@ -1,7 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { Destino, Operacao, acessosPorInstrucao, bandaBarramentoMBs, simularCiclo, validarCiclo } from '../models/ciclo';
 
-export type ModoCiclo = 'simular' | 'exercicios';
+export type ModoCiclo = 'simular' | 'exercicios' | 'animacao';
 
 @Injectable()
 export class CicloService {

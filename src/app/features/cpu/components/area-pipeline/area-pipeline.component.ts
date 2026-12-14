@@ -1,3 +1,4 @@
+import { AnimacaoPipelineComponent } from '../animacao-pipeline/animacao-pipeline.component';
 import { Component, computed } from '@angular/core';
 import { OsStatComponent } from 'src/app/ui/stat/stat.component';
 import { QuizExerciciosComponent } from '../../../comum/components/quiz-exercicios/quiz-exercicios.component';
@@ -7,7 +8,7 @@ import { PipelineService } from '../../services/pipeline.service';
 @Component({
   selector: 'app-area-pipeline',
   standalone: true,
-  imports: [OsStatComponent, QuizExerciciosComponent],
+  imports: [AnimacaoPipelineComponent, OsStatComponent, QuizExerciciosComponent],
   templateUrl: './area-pipeline.component.html',
   styleUrls: ['../../../../ui/styles/sim-viz.css', '../../../../ui/styles/sim-config.css', './area-pipeline.component.css'],
 })

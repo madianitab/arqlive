@@ -1,3 +1,4 @@
+import { AnimacaoEsComponent } from '../animacao-es/animacao-es.component';
 import { Component } from '@angular/core';
 import { OsStatComponent } from 'src/app/ui/stat/stat.component';
 import { QuizExerciciosComponent } from '../../../comum/components/quiz-exercicios/quiz-exercicios.component';
@@ -8,7 +9,7 @@ import { ESService } from '../../services/es.service';
 @Component({
   selector: 'app-area-es',
   standalone: true,
-  imports: [OsStatComponent, QuizExerciciosComponent],
+  imports: [AnimacaoEsComponent, OsStatComponent, QuizExerciciosComponent],
   templateUrl: './area-es.component.html',
   styleUrls: ['../../../../ui/styles/sim-viz.css', './area-es.component.css'],
 })

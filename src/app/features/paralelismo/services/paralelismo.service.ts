@@ -1,7 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { ErroParalelismo, Emissao, PROGRAMA_EXEMPLO, corrida, emitir, granularidade } from '../models/paralelismo';
 
-export type ModoParalelismo = 'simular' | 'exercicios';
+export type ModoParalelismo = 'simular' | 'exercicios' | 'animacao';
 export type Experimento = 'emissao' | 'corrida' | 'granularidade';
 
 function tentar<T>(f: () => T): { valor: T | null; erro: string } {

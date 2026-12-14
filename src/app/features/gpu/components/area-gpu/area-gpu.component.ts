@@ -1,3 +1,4 @@
+import { AnimacaoGpuComponent } from '../animacao-gpu/animacao-gpu.component';
 import { Component } from '@angular/core';
 import { OsStatComponent } from 'src/app/ui/stat/stat.component';
 import { QuizExerciciosComponent } from '../../../comum/components/quiz-exercicios/quiz-exercicios.component';
@@ -7,7 +8,7 @@ import { GpuService } from '../../services/gpu.service';
 @Component({
   selector: 'app-area-gpu',
   standalone: true,
-  imports: [OsStatComponent, QuizExerciciosComponent],
+  imports: [AnimacaoGpuComponent, OsStatComponent, QuizExerciciosComponent],
   templateUrl: './area-gpu.component.html',
   styleUrls: ['../../../../ui/styles/sim-viz.css', './area-gpu.component.css'],
 })

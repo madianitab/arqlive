@@ -20,6 +20,9 @@ import { AreaParalelismoComponent } from '../area-paralelismo/area-paralelismo.c
           <button class="osbg-btn" type="button" [class.primary]="sim.modo() === 'simular'" (click)="sim.definirModo('simular')">
             <i class="fa-solid fa-bars-progress"></i> Simulador
           </button>
+          <button class="osbg-btn" type="button" [class.primary]="sim.modo() === 'animacao'" (click)="sim.definirModo('animacao')">
+            <i class="fa-solid fa-play"></i> Animação
+          </button>
           <button class="osbg-btn" type="button" [class.primary]="sim.modo() === 'exercicios'" (click)="sim.definirModo('exercicios')">
             <i class="fa-solid fa-pen-to-square"></i> Exercícios
           </button>

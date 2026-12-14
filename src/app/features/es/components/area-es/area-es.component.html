@@ -1,5 +1,7 @@
 @if (sim.modo() === 'exercicios') {
   <app-quiz-exercicios [perguntas]="perguntas"></app-quiz-exercicios>
+} @else if (sim.modo() === 'animacao') {
+  <app-animacao-es></app-animacao-es>
 } @else {
   <div class="viz">
     @if (sim.erro()) {

@@ -14,7 +14,7 @@ import { ESService } from '../../services/es.service';
     .erro { color: var(--err); font-size: 12px; margin: 6px 0 0; }
   `],
   template: `
-    @if (sim.modo() === 'simular') {
+    @if (sim.modo() !== 'exercicios') {
       <os-panel title="Transferência">
         <label class="campo">Palavras a transferir
           <input class="form-control" type="number" min="1" max="16" aria-label="Palavras" [ngModel]="sim.palavras()" (ngModelChange)="sim.palavras.set(sim.inteiro($event))" />

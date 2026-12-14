@@ -1,3 +1,4 @@
+import { AnimacaoArquiteturasComponent } from '../animacao-arquiteturas/animacao-arquiteturas.component';
 import { Component } from '@angular/core';
 import { QuizExerciciosComponent } from '../../../comum/components/quiz-exercicios/quiz-exercicios.component';
 import { EXERCICIOS_ARQUITETURAS } from '../../models/exercicios-arquiteturas';
@@ -6,7 +7,7 @@ import { ArquiteturasService } from '../../services/arquiteturas.service';
 @Component({
   selector: 'app-area-arquiteturas',
   standalone: true,
-  imports: [QuizExerciciosComponent],
+  imports: [AnimacaoArquiteturasComponent, QuizExerciciosComponent],
   templateUrl: './area-arquiteturas.component.html',
   styleUrls: ['../../../../ui/styles/sim-viz.css', './area-arquiteturas.component.css'],
 })

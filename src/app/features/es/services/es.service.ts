@@ -1,7 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { ConfigDMA, PADRAO_ES, ParametrosES, lerQuadro, quadroAssincrono, simularES, tempoSerialMs, validarES } from '../models/es';
 
-export type ModoES = 'simular' | 'exercicios';
+export type ModoES = 'simular' | 'exercicios' | 'animacao';
 
 @Injectable()
 export class ESService {

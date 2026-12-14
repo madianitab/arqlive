@@ -64,4 +64,12 @@ describe('paralelismo', () => {
     expect(() => granularidade(0, 4, 4, 1)).toThrowError(ErroParalelismo);
     expect(() => granularidade(100, 0, 4, 1)).toThrowError(ErroParalelismo);
   });
+
+  it('o exemplo de corrida mostra registradores e a thread de cada passo', () => {
+    const r = corrida(2, false);
+    expect(r.exemplo.length).toBe(6);
+    expect(r.exemplo.every(p => p.regs.length === 2)).toBeTrue();
+    expect(r.exemplo[5]?.contador).toBe(1);
+    expect(r.exemplo.filter(p => p.thread === 0).map(p => p.etapa)).toEqual([0, 1, 2]);
+  });
 });

@@ -1,4 +1,4 @@
-import { ErroExpressao, lerAtribuicao, tempoExecucaoUs, traduzir, traduzirTodas, validarMaquina } from './arquiteturas';
+import { ARQUITETURAS, ErroExpressao, avaliar, executar, lerAtribuicao, nomesDaAtribuicao, valoresIniciais, tempoExecucaoUs, traduzir, traduzirTodas, validarMaquina } from './arquiteturas';
 
 const texto = (e: string, arq: Parameters<typeof traduzir>[1]) => traduzir(lerAtribuicao(e), arq).instrucoes.map(i => i.texto);
 
@@ -59,5 +59,30 @@ describe('arquiteturas de processador', () => {
     expect(tempoExecucaoUs({ nome: 'X', instrucoes: 1000, cpi: 2, clockMHz: 500 })).toBe(4);
     expect(validarMaquina({ nome: 'X', instrucoes: 1000, cpi: 2, clockMHz: 500 })).toBe('');
     expect(validarMaquina({ nome: 'X', instrucoes: 0, cpi: 2, clockMHz: 500 })).not.toBe('');
+  });
+
+  it('a execução passo a passo chega ao mesmo valor em todas as arquiteturas', () => {
+    for (const e of ['C = A + B', 'D = A + B * C', 'E = (A + B) * (C - D)', 'X = A - (B + C)', 'Y = (A - B) - (C - D)', 'Z = A * B - C * D']) {
+      const a = lerAtribuicao(e);
+      const ini = valoresIniciais(nomesDaAtribuicao(a));
+      const esperado = avaliar(a.arvore, ini);
+      for (const arq of ARQUITETURAS) {
+        const est = executar(traduzir(a, arq.id), ini);
+        expect(est.length).withContext(e + arq.id).toBe(traduzir(a, arq.id).total + 1);
+        expect(est[est.length - 1]?.mem[a.destino]).withContext(`${e} em ${arq.nome}`).toBe(esperado);
+      }
+    }
+  });
+
+  it('pilha: estado após PUSH A, PUSH B', () => {
+    const a = lerAtribuicao('C = A + B');
+    const est = executar(traduzir(a, 'pilha'), { A: 2, B: 3 });
+    expect(est[2]?.pilha).toEqual([2, 3]);
+    expect(est[3]?.pilha).toEqual([5]);
+    expect(est[4]?.pilha).toEqual([]);
+  });
+
+  it('valores iniciais por ordem alfabética', () => {
+    expect(valoresIniciais(['B', 'A', 'B', 'C'])).toEqual({ A: 2, B: 3, C: 4 });
   });
 });
