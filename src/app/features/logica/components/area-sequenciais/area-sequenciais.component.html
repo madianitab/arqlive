@@ -1,0 +1,113 @@
+@if (sim.modo() === 'exercicios') {
+  <app-quiz-exercicios [perguntas]="perguntas"></app-quiz-exercicios>
+} @else {
+  <div class="viz">
+    <div class="viz-stats">
+      <os-stat label="Estado" [value]="sim.nomeEstado()" [hint]="'guardado nos flip-flops: ' + sim.codigo()" [accent]="true"></os-stat>
+      <os-stat label="Pulsos de clock" [value]="sim.pulsos()"></os-stat>
+      <os-stat label="Flip-flops" [value]="sim.nFlipFlops()"></os-stat>
+    </div>
+
+    <section>
+      <div class="viz-label">Clock e entrada</div>
+      <div class="controles">
+        @if (!semEntrada()) {
+          <div class="entrada">
+            <span class="rot">{{ sim.maquina().entrada!.nome }}</span>
+            @if (muitasOpcoes()) {
+              <select class="form-control sel" aria-label="Entrada" [value]="sim.entradaSel()" (change)="onSelecionar($event)">
+                @for (o of sim.maquina().entrada!.opcoes; track $index) { <option [value]="$index" [selected]="$index === sim.entradaSel()">{{ o }}</option> }
+              </select>
+            } @else {
+              <div class="chips" role="group" aria-label="Entrada">
+                @for (o of sim.maquina().entrada!.opcoes; track $index) {
+                  <button type="button" class="chip" [class.on]="sim.entradaSel() === $index" (click)="sim.escolherEntrada($index)">{{ o }}</button>
+                }
+              </div>
+            }
+          </div>
+        }
+        <button type="button" class="clk" (click)="sim.pulso()"><i class="fa-solid fa-bolt"></i> Pulso de clock</button>
+        <button type="button" class="chip" (click)="sim.reiniciar()"><i class="fa-solid fa-rotate-left"></i> Reiniciar</button>
+      </div>
+      <p class="dica">No próximo pulso: <b>{{ sim.nomeEstado() }}</b> → <b>{{ sim.maquina().estados[sim.proximoEstado()] }}</b>{{ sim.proximoEstado() === sim.estado() ? ' (fica no mesmo estado)' : '' }}.</p>
+    </section>
+
+    <section>
+      <div class="viz-label">Saídas</div>
+      <div class="lampadas">
+        @for (s of sim.saidas(); track s.nome) {
+          <div class="lamp" [class.on]="s.valor === 1" [attr.data-cor]="s.cor ?? 'a'" role="img" [attr.aria-label]="s.nome + ' = ' + s.valor">
+            <span class="luz"></span>
+            <span class="nome">{{ s.nome }}</span>
+            <span class="val">{{ s.valor }}</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    @if (temDiagrama()) {
+      @let d = diagrama();
+      <section>
+        <div class="viz-label">Diagrama de estados</div>
+        <div class="viz-scroll">
+          <svg class="fsm" [attr.viewBox]="'0 0 ' + d.W + ' ' + d.H" [style.maxWidth.px]="d.W * 1.3" role="img" aria-label="Diagrama de estados">
+            <defs>
+              <marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ponta"></path></marker>
+              <marker id="seta-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ponta on"></path></marker>
+            </defs>
+            @for (a of d.setas; track $index) {
+              <path class="seta" [class.on]="a.ativa" [attr.d]="a.d" [attr.marker-end]="a.ativa ? 'url(#seta-on)' : 'url(#seta)'"></path>
+              @if (a.rotulo) { <text class="rotulo" [class.on]="a.ativa" [attr.x]="a.lx" [attr.y]="a.ly" text-anchor="middle">{{ a.rotulo }}</text> }
+            }
+            @for (p of d.pos; track $index) {
+              <g [class.atual]="$index === d.atual">
+                <circle class="estado" [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="d.R"></circle>
+                <text class="nome" [attr.x]="p.x" [attr.y]="p.y + 4" text-anchor="middle">{{ p.nome }}</text>
+              </g>
+            }
+          </svg>
+        </div>
+        <p class="dica">A seta acesa é a transição que o próximo pulso vai fazer. Os nomes sobre as setas são as entradas que causam a transição.</p>
+      </section>
+    }
+
+    @if (sim.equacoes(); as eq) {
+      <section>
+        <div class="viz-label">Equações dos flip-flops D</div>
+        <div class="eqs">
+          @for (e of eq; track e.nome) { <div><code>{{ e.nome }} = {{ e.expr }}</code></div> }
+        </div>
+        <p class="dica">Cada flip-flop guarda um bit do estado (Q). A entrada D de cada um é o próximo valor desse bit, calculado só com portas a partir dos Q atuais{{ semEntrada() ? '' : ' e da entrada' }}. Códigos de estado sem uso são tratados como 0.</p>
+      </section>
+    }
+
+    @if (tabela().length <= 40) {
+    <section>
+      <div class="viz-label">Tabela de transição</div>
+      <div class="viz-scroll">
+        <table class="tab">
+          <thead><tr><th>Estado atual</th>@if (!semEntrada()) { <th>{{ sim.maquina().entrada!.nome }}</th> }<th>Próximo estado</th></tr></thead>
+          <tbody>
+            @for (l of tabela(); track $index) {
+              <tr [class.atual]="l.atual"><td>{{ l.de }}</td>@if (!semEntrada()) { <td>{{ l.entrada }}</td> }<td>{{ l.para }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+    }
+
+    @if (sim.historico().length) {
+      <section>
+        <div class="viz-label">Histórico de pulsos</div>
+        <table class="tab">
+          <thead><tr><th>Pulso</th>@if (!semEntrada()) { <th>Entrada</th> }<th>Antes</th><th>Depois</th></tr></thead>
+          <tbody>
+            @for (h of sim.historico(); track h.pulso) { <tr><td>{{ h.pulso }}</td>@if (!semEntrada()) { <td>{{ h.entrada }}</td> }<td>{{ h.de }}</td><td>{{ h.para }}</td></tr> }
+          </tbody>
+        </table>
+      </section>
+    }
+  </div>
+}

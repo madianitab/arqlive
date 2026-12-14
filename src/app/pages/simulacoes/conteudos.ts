@@ -78,6 +78,14 @@ export const ASSUNTOS: Assunto[] = [
         icone: ['M4 6h6l4 6h6', 'M4 18h6l4-6'],
         variante: 'warn',
       },
+      {
+        titulo: 'Circuitos sequenciais',
+        descricao: 'Flip-flop D, contador, registrador, semáforo, fechadura e estacionamento: dê pulsos de clock e veja o diagrama de estados. Com exercícios.',
+        rota: '/logica/sequenciais',
+        tipo: { texto: 'simulador', variante: 'a' },
+        icone: ['M3 12h4v-6h5v12h5v-6h4'],
+        variante: 'warn',
+      },
     ],
   },
   {
