@@ -1,0 +1,91 @@
+@if (sim.modo() === 'exercicios') {
+  <app-quiz-exercicios [perguntas]="perguntas"></app-quiz-exercicios>
+} @else {
+  <div class="viz">
+  <div class="viz-stats">
+    <os-stat label="A" [value]="sim.valorA()" [hint]="textoA()"></os-stat>
+    <os-stat label="B" [value]="sim.valorB()" [hint]="textoB()"></os-stat>
+    @if (sim.temCin()) { <os-stat label="Cin" [value]="sim.cinEfetivo()"></os-stat> }
+    <os-stat label="Resultado" [value]="sim.total()" [hint]="r().vaiUm + ' ' + somaTexto()" [accent]="true"></os-stat>
+  </div>
+
+  <section>
+    <div class="viz-label">Entradas</div>
+    <div class="entradas">
+      <div class="linha-bits">
+        <span class="rot">A</span>
+        @for (i of indices(); track i) {
+          <button type="button" class="bit" [class.on]="sim.bitsA()[i] === 1" [attr.aria-label]="'A' + i + ' = ' + sim.bitsA()[i] + ' (clique para mudar)'" (click)="sim.alternarA(i)">{{ sim.bitsA()[i] }}</button>
+        }
+      </div>
+      <div class="linha-bits">
+        <span class="rot">B</span>
+        @for (i of indices(); track i) {
+          <button type="button" class="bit" [class.on]="sim.bitsB()[i] === 1" [attr.aria-label]="'B' + i + ' = ' + sim.bitsB()[i] + ' (clique para mudar)'" (click)="sim.alternarB(i)">{{ sim.bitsB()[i] }}</button>
+        }
+      </div>
+      @if (sim.temCin()) {
+        <div class="linha-bits">
+          <span class="rot">Cin</span>
+          <button type="button" class="bit" [class.on]="sim.cin() === 1" [attr.aria-label]="'Cin = ' + sim.cin() + ' (clique para mudar)'" (click)="sim.alternarCin()">{{ sim.cin() }}</button>
+        </div>
+      }
+    </div>
+  </section>
+
+  @if (semCascata()) {
+    <section>
+      <div class="viz-label">Circuito</div>
+      <div class="circuitos">
+        @for (c of sim.circuitos(); track c.titulo) {
+          <div>
+            <div class="sub">{{ c.titulo }} = <code>{{ c.expr }}</code></div>
+            <app-desenho-circuito [circuito]="c.circuito" [valores]="c.valores" [rotuloSaida]="c.titulo.includes('Cout') ? 'Cout' : 'S'" (alternar)="sim.alternarPorNome($event)"></app-desenho-circuito>
+          </div>
+        }
+      </div>
+      <p class="dica">Na entrada, <b>C</b> é o Cin. Clique nas entradas do circuito ou nos botões acima.</p>
+    </section>
+  } @else {
+    <section>
+      <div class="viz-label">Somadores em cascata</div>
+      @let d = blocos();
+      <div class="viz-scroll">
+        <svg class="casc" [attr.viewBox]="'0 0 ' + d.largura + ' ' + d.altura" [style.maxWidth.px]="d.largura * 1.4" role="img" aria-label="Somadores completos ligados em cascata">
+          @for (e of d.itens; track e.posicao) {
+            <!-- entradas A e B -->
+            <path class="fio" [class.on]="e.a === 1" [attr.d]="'M' + (e.x + 28) + ' 14 V' + d.TOPO"></path>
+            <path class="fio" [class.on]="e.b === 1" [attr.d]="'M' + (e.x + 68) + ' 14 V' + d.TOPO"></path>
+            <text class="val" [class.on]="e.a === 1" [attr.x]="e.x + 28" y="10" text-anchor="middle">A{{ e.posicao }}={{ e.a }}</text>
+            <text class="val" [class.on]="e.b === 1" [attr.x]="e.x + 68" y="10" text-anchor="middle">B{{ e.posicao }}={{ e.b }}</text>
+            <!-- bloco -->
+            <rect class="bloco" [class.on]="e.soma === 1" [attr.x]="e.x" [attr.y]="d.TOPO" [attr.width]="d.LARG" [attr.height]="d.ALT" rx="8"></rect>
+            <text class="tit" [attr.x]="e.x + d.LARG / 2" [attr.y]="d.TOPO + 28" text-anchor="middle">{{ e.meio ? 'Meio' : 'Completo' }}</text>
+            <text class="sub" [attr.x]="e.x + d.LARG / 2" [attr.y]="d.TOPO + 46" text-anchor="middle">somador</text>
+            <!-- saída da soma -->
+            <path class="fio" [class.on]="e.soma === 1" [attr.d]="'M' + (e.x + d.LARG / 2) + ' ' + (d.TOPO + d.ALT) + ' V' + (d.TOPO + d.ALT + 30)"></path>
+            <text class="val" [class.on]="e.soma === 1" [attr.x]="e.x + d.LARG / 2" [attr.y]="d.TOPO + d.ALT + 46" text-anchor="middle">S{{ e.posicao }}={{ e.soma }}</text>
+            <!-- vai-um à esquerda (Cout), que vira o Cin do bloco vizinho à esquerda -->
+            <path class="fio" [class.on]="e.cout === 1" [attr.d]="'M' + e.x + ' ' + (d.TOPO + d.ALT / 2) + ' H' + (e.x - d.GAP)"></path>
+            <text class="val" [class.on]="e.cout === 1" [attr.x]="e.x - d.GAP / 2" [attr.y]="d.TOPO + d.ALT / 2 - 6" text-anchor="middle">{{ e.cout }}</text>
+          }
+        </svg>
+      </div>
+      <p class="dica">O vai-um de cada coluna (valor sobre o fio) entra na coluna da esquerda. O último, na ponta esquerda, é o vai-um final{{ d.vaiUm === 1 ? ': aqui ele vale 1, ou seja, o resultado não cabe nos bits do somador (estouro)' : '' }}.</p>
+    </section>
+  }
+
+  <section>
+    <div class="viz-label">Passo a passo</div>
+    <table class="tab">
+      <thead><tr><th>Bit</th><th>A</th><th>B</th><th>Cin</th><th>S</th><th>Cout</th></tr></thead>
+      <tbody>
+        @for (e of r().estagios; track e.posicao) {
+          <tr><th scope="row">{{ e.posicao }}</th><td>{{ e.a }}</td><td>{{ e.b }}</td><td [class.dest]="e.cin === 1">{{ e.cin }}</td><td class="s">{{ e.soma }}</td><td [class.dest]="e.cout === 1">{{ e.cout }}</td></tr>
+        }
+      </tbody>
+    </table>
+    <p class="dica">{{ textoA() }} + {{ textoB() }}{{ sim.temCin() && sim.cin() === 1 ? ' + 1' : '' }} = {{ r().vaiUm }}{{ somaTexto() }} em binário, {{ sim.valorA() }} + {{ sim.valorB() }}{{ sim.temCin() && sim.cin() === 1 ? ' + 1' : '' }} = {{ sim.total() }} em decimal.</p>
+  </section>
+  </div>
+}
