@@ -13,6 +13,7 @@ O **Laboratório** (`#/simulacoes`) mostra os módulos agrupados por assunto, na
 | Memória | Cache |
 | Barramentos | Endereço, dados e controle · Tipos de barramento |
 | Barramentos | Tipos de barramento (arbitração centralizada e distribuída, dedicado × multiplexado, transferência em bloco e temporização síncrona × assíncrona; modo Exercícios) | `#/barramentos/tipos` | `src/app/features/barramentos` |
+| CPU | Arquiteturas de processador (a mesma atribuição traduzida para pilha, acumulador, memória–memória, registrador–memória e registrador–registrador, com contagem de instruções e de acessos à memória; RISC × CISC com T = N × CPI × t; modo Exercícios) | `#/cpu/arquiteturas` | `src/app/features/arquiteturas` |
 
 **Lógica digital** (novo assunto, vem logo depois dos níveis da máquina): no módulo *Portas lógicas* o aluno escreve uma expressão (`A & B | !C`, `A NAND B`, `A ^ B`…, até 6 variáveis) ou monta pela tabela-verdade, vê o circuito em SVG (clica nas entradas e os fios acendem), a tabela-verdade, o diagrama de temporização, o circuito refeito só com NAND ou só com NOR e a expressão simplificada (Quine–McCluskey). O modo *Exercícios* traz perguntas conferidas automaticamente (contextos como alarme e portão, De Morgan, simplificação). O componente de exercícios é compartilhado (`features/comum`) e será reaproveitado pelos próximos módulos.
 

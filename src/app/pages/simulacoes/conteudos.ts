@@ -95,6 +95,13 @@ export const ASSUNTOS: Assunto[] = [
     icone: ['M7 7h10v10H7z', 'M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4'],
     modulos: [
       {
+        titulo: 'Arquiteturas de processador',
+        descricao: 'A mesma conta em pilha, acumulador, memória–memória, registrador–memória e registrador–registrador; RISC × CISC. Com exercícios.',
+        rota: '/cpu/arquiteturas',
+        tipo: SIMULADOR,
+        icone: ['M4 6h16M4 12h10M4 18h16'],
+      },
+      {
         titulo: 'GPU e CUDA',
         descricao: 'Grid, bloco, thread e warp na soma de vetores, divergência, quando a GPU compensa e como ela esconde a latência. Com exercícios.',
         rota: '/cpu/gpu',
