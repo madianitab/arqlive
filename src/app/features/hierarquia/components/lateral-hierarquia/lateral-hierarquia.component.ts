@@ -15,7 +15,7 @@ import { HierarquiaService } from '../../services/hierarquia.service';
     .nivel b { font-size: 13px; }
   `],
   template: `
-    @if (sim.modo() === 'simular') {
+    @if (sim.modo() !== 'exercicios') {
       <os-panel title="Capacidade">
         <label class="campo">Bits de endereço (A)
           <input class="form-control" type="number" min="1" max="48" aria-label="Bits de endereço" [ngModel]="sim.bitsEndereco()" (ngModelChange)="sim.bitsEndereco.set(sim.numero('' + $event))" />

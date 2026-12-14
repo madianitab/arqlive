@@ -185,3 +185,100 @@ export function validarMaquina(m: Maquina): string {
   if (!(m.clockMHz > 0) || m.clockMHz > 10000) return `${m.nome}: o clock vai de 1 a 10000 MHz.`;
   return '';
 }
+
+// ───────────── execução passo a passo (para a animação) ─────────────
+
+export interface EstadoMaquina {
+  /** Topo da pilha por último. */
+  pilha: number[];
+  acumulador: number | null;
+  regs: Record<string, number>;
+  mem: Record<string, number>;
+  /** Instrução que acabou de executar (null no estado inicial). */
+  instrucao: string | null;
+  /** O que a instrução fez, em palavras. */
+  efeito: string;
+}
+
+/** Valores iniciais das variáveis: A=2, B=3, C=4, D=5, E=6 ... */
+export function valoresIniciais(nomes: string[]): Record<string, number> {
+  const mem: Record<string, number> = {};
+  [...new Set(nomes)].sort().forEach((n, i) => { mem[n] = i + 2; });
+  return mem;
+}
+
+export function nomesDaAtribuicao(a: Atribuicao): string[] {
+  const nomes: string[] = [];
+  const visitar = (n: No): void => { if (n.tipo === 'var') nomes.push(n.nome); else { visitar(n.esq); visitar(n.dir); } };
+  visitar(a.arvore);
+  return nomes;
+}
+
+const OPERACOES: Record<string, (x: number, y: number) => number> = {
+  ADD: (x, y) => x + y,
+  SUB: (x, y) => x - y,
+  MUL: (x, y) => x * y,
+};
+
+/**
+ * Executa o programa gerado por `traduzir` e devolve o estado depois de cada instrução (o primeiro é o estado inicial).
+ * O número de operandos decide o formato: ADD sem operando é de pilha, com 1 é de acumulador, com 2 ou 3 é de registradores
+ * ou de memória.
+ */
+export function executar(programa: Programa, inicial: Record<string, number>): EstadoMaquina[] {
+  let pilha: number[] = [];
+  let acc: number | null = null;
+  const regs: Record<string, number> = {};
+  const mem: Record<string, number> = { ...inicial };
+  const estados: EstadoMaquina[] = [];
+  const foto = (instrucao: string | null, efeito: string) =>
+    estados.push({ pilha: [...pilha], acumulador: acc, regs: { ...regs }, mem: { ...mem }, instrucao, efeito });
+  foto(null, 'Estado inicial: variáveis na memória.');
+
+  const ehReg = (x: string) => /^R\d+$/.test(x);
+  const ler = (x: string): number => {
+    const v = ehReg(x) ? regs[x] : mem[x];
+    if (v === undefined) throw new ErroExpressao(`Valor de ${x} indefinido.`);
+    return v;
+  };
+
+  for (const ins of programa.instrucoes) {
+    const m = /^(\w+)\s*(.*)$/.exec(ins.texto);
+    const op = m?.[1] ?? '';
+    const args = (m?.[2] ?? '').split(',').map(s => s.trim()).filter(s => s);
+    const [x, y, z] = args;
+    let efeito = '';
+    if (op === 'PUSH' && x) { pilha.push(ler(x)); efeito = `Empilha ${x} (${ler(x)}).`; }
+    else if (op === 'POP' && x) { const v = pilha.pop() ?? 0; mem[x] = v; efeito = `Desempilha ${v} e grava em ${x}.`; }
+    else if (op === 'MOVE' && x && y) { mem[x] = ler(y); efeito = `Copia ${y} para ${x}.`; }
+    else if (op === 'LOAD' && x && y) { regs[x] = ler(y); efeito = `${x} recebe ${y} (${ler(y)}).`; }
+    else if (op === 'LOAD' && x) { acc = ler(x); efeito = `O acumulador recebe ${x} (${acc}).`; }
+    else if (op === 'STORE' && x && y) { mem[x] = ler(y); efeito = `Grava ${y} (${ler(y)}) em ${x}.`; }
+    else if (op === 'STORE' && x) { mem[x] = acc ?? 0; efeito = `Grava o acumulador (${acc ?? 0}) em ${x}.`; }
+    else if (OPERACOES[op]) {
+      const f = OPERACOES[op];
+      if (!x) {
+        const b = pilha.pop() ?? 0; const a = pilha.pop() ?? 0;
+        pilha.push(f(a, b)); efeito = `Desempilha ${a} e ${b}, ${op} e empilha ${f(a, b)}.`;
+      } else if (!y) {
+        const v = f(acc ?? 0, ler(x)); efeito = `Acumulador ${op} ${x}: ${acc ?? 0} e ${ler(x)} dão ${v}.`; acc = v;
+      } else if (!z) {
+        const v = f(ler(x), ler(y)); efeito = `${x} = ${x} ${op} ${y}: ${ler(x)} e ${ler(y)} dão ${v}.`;
+        if (ehReg(x)) regs[x] = v; else mem[x] = v;
+      } else {
+        const v = f(ler(y), ler(z)); efeito = `${x} = ${y} ${op} ${z}: ${ler(y)} e ${ler(z)} dão ${v}.`;
+        if (ehReg(x)) regs[x] = v; else mem[x] = v;
+      }
+    } else throw new ErroExpressao(`Instrução desconhecida: ${ins.texto}`);
+    foto(ins.texto, efeito);
+  }
+  pilha = [];
+  return estados;
+}
+
+/** Valor da atribuição calculado direto na árvore, para conferir a execução. */
+export function avaliar(a: No, v: Record<string, number>): number {
+  if (a.tipo === 'var') return v[a.nome] ?? 0;
+  const f = OPERACOES[NOME_OP[a.op]] as (x: number, y: number) => number;
+  return f(avaliar(a.esq, v), avaliar(a.dir, v));
+}

@@ -1,7 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { CondicaoDivergencia, compararCpuGpu, divergenciaWarp, lancarKernel, somaVetores, utilizacao, validarLancamento, warpsParaEsconder } from '../models/gpu';
 
-export type ModoGpu = 'simular' | 'exercicios';
+export type ModoGpu = 'simular' | 'exercicios' | 'animacao';
 
 @Injectable()
 export class GpuService {

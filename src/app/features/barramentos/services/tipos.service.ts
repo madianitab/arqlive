@@ -1,7 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { DISPOSITIVOS_PADRAO, DispositivoBarramento, ESCRAVOS_PADRAO, Escravo, MetodoArbitragem, arbitrar, compararBarramentos, compararTemporizacao, validarPrioridades, validarTemporizacao, validarTransferencia } from '../models/tipos';
 
-export type ModoTipos = 'simular' | 'exercicios';
+export type ModoTipos = 'simular' | 'exercicios' | 'animacao';
 
 @Injectable()
 export class TiposService {

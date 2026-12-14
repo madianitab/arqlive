@@ -1,7 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { ARQUITETURAS, ErroExpressao, Maquina, lerAtribuicao, tempoExecucaoUs, traduzirTodas, validarMaquina } from '../models/arquiteturas';
 
-export type ModoArquiteturas = 'simular' | 'exercicios';
+export type ModoArquiteturas = 'simular' | 'exercicios' | 'animacao';
 
 export const EXEMPLOS_EXPRESSAO = ['C = A + B', 'D = A + B * C', 'E = (A + B) * (C - D)', 'X = A - (B + C)'];
 

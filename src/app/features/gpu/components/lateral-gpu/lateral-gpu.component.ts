@@ -13,7 +13,7 @@ import { GpuService } from '../../services/gpu.service';
     .erro { color: var(--err); font-size: 12px; margin: 6px 0 0; }
   `],
   template: `
-    @if (sim.modo() === 'simular') {
+    @if (sim.modo() !== 'exercicios') {
       <os-panel title="Kernel soma()">
         <label class="campo">Elementos do vetor (N)
           <input class="form-control" type="number" min="1" max="256" aria-label="Elementos" [ngModel]="sim.n()" (ngModelChange)="sim.n.set(sim.inteiro($event))" />

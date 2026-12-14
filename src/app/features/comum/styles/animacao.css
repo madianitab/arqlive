@@ -1,0 +1,43 @@
+.anim { display: flex; flex-direction: column; gap: 14px; }
+.anim-topo { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.anim-topo select { max-width: 280px; }
+.anim-rotulo { font-size: 12px; font-family: var(--f-mono); color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; }
+.anim-linha { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+.anim-col { display: flex; flex-direction: column; gap: 6px; min-width: 120px; }
+.caixa { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 8px 12px; min-width: 110px; transition: border-color .3s, background .3s, opacity .3s; }
+.caixa .nome { font-size: 11px; font-family: var(--f-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--text-3); margin-bottom: 4px; }
+.caixa .valor { font-family: var(--f-mono); font-size: 14px; min-height: 20px; }
+.caixa.ativa { border-color: var(--a); background: var(--a-soft); }
+.caixa.ok { border-color: var(--ok); }
+.caixa.warn { border-color: var(--warn); }
+.caixa.err { border-color: var(--err); }
+.caixa.dim { opacity: .45; }
+.chip { display: inline-block; font-family: var(--f-mono); font-size: 12px; padding: 2px 8px; border-radius: 6px; border-left: 3px solid var(--cor, var(--a)); background: color-mix(in srgb, var(--cor, var(--a)) 18%, var(--surface)); }
+.faixa { font-size: 13px; border: 1px dashed var(--line); border-radius: 8px; padding: 6px 10px; color: var(--text-2); }
+.faixa.warn { border-color: var(--warn); }
+.faixa.err { border-color: var(--err); }
+.efeito { font-size: 14px; min-height: 22px; color: var(--text); }
+.seta { align-self: center; font-family: var(--f-mono); color: var(--text-3); transition: color .3s; }
+.seta.ativa { color: var(--a); font-weight: 700; }
+.barra { display: flex; height: 22px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.barra .seg { min-width: 3px; border-right: 1px solid var(--surface); opacity: .35; transition: opacity .3s; }
+.barra .seg.feito { opacity: .8; }
+.barra .seg.atual { opacity: 1; outline: 2px solid var(--text); outline-offset: -2px; }
+.t-util { background: var(--ok); }
+.t-espera { background: var(--warn); }
+.t-es { background: var(--info); }
+.t-interrupcao { background: var(--err); }
+.t-roubo { background: var(--a); }
+.t-setup { background: var(--text-3); }
+.pilha { display: flex; flex-direction: column-reverse; gap: 4px; min-height: 40px; }
+.pilha .caixa { padding: 4px 12px; min-width: 70px; text-align: center; }
+.celulas { display: flex; flex-wrap: wrap; gap: 4px; }
+.celula { width: 38px; height: 34px; border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--f-mono); font-size: 11px; background: var(--surface); transition: all .3s; }
+.celula b { font-size: 13px; }
+.celula.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 15%, var(--surface)); }
+.celula.err { opacity: .35; }
+.celula.ativa { border-color: var(--a); background: var(--a-soft); }
+.lista-prog { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-family: var(--f-mono); font-size: 13px; }
+.lista-prog li { padding: 2px 8px; border-radius: 4px; border-left: 3px solid transparent; color: var(--text-3); }
+.lista-prog li.feita { color: var(--text-2); }
+.lista-prog li.atual { color: var(--text); background: var(--a-soft); border-left-color: var(--a); }

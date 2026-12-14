@@ -13,7 +13,7 @@ import { ParalelismoService } from '../../services/paralelismo.service';
     .erro { color: var(--err); font-size: 12px; margin: 6px 0 0; }
   `],
   template: `
-    @if (sim.modo() === 'simular') {
+    @if (sim.modo() !== 'exercicios') {
       <os-panel title="Experimento">
         <label class="campo">Escolha
           <select class="form-control" aria-label="Experimento" [ngModel]="sim.experimento()" (ngModelChange)="sim.experimento.set($event)">

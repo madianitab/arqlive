@@ -16,6 +16,8 @@ O **Laboratório** (`#/simulacoes`) mostra os módulos agrupados por assunto, na
 | CPU | Arquiteturas de processador (a mesma atribuição traduzida para pilha, acumulador, memória–memória, registrador–memória e registrador–registrador, com contagem de instruções e de acessos à memória; RISC × CISC com T = N × CPI × t; modo Exercícios) | `#/cpu/arquiteturas` | `src/app/features/arquiteturas` |
 | CPU | Paralelismo avançado (emissão superescalar em ordem/fora de ordem × VLIW com NOPs, condição de corrida em `contador = contador + 1` com e sem trava, granularidade das tarefas com overhead e balanceamento; modo Exercícios) | `#/cpu/paralelismo` | `src/app/features/paralelismo` |
 
+Os módulos Pipeline, Entrada e saída, GPU e CUDA, Hierarquia de memória, Barramentos (ciclo e tipos), Arquiteturas de processador e Paralelismo avançado têm também a aba **Animação**: o mesmo cenário configurado na lateral, passo a passo, com play, pausa, passo anterior/próximo e velocidade. As abas Simulador e Exercícios continuam como antes.
+
 **Lógica digital** (novo assunto, vem logo depois dos níveis da máquina): no módulo *Portas lógicas* o aluno escreve uma expressão (`A & B | !C`, `A NAND B`, `A ^ B`…, até 6 variáveis) ou monta pela tabela-verdade, vê o circuito em SVG (clica nas entradas e os fios acendem), a tabela-verdade, o diagrama de temporização, o circuito refeito só com NAND ou só com NOR e a expressão simplificada (Quine–McCluskey). O modo *Exercícios* traz perguntas conferidas automaticamente (contextos como alarme e portão, De Morgan, simplificação). O componente de exercícios é compartilhado (`features/comum`) e será reaproveitado pelos próximos módulos.
 
 Módulos prontos:

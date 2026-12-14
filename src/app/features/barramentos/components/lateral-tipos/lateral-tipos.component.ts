@@ -17,7 +17,7 @@ import { TiposService } from '../../services/tipos.service';
     .linha label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
   `],
   template: `
-    @if (sim.modo() === 'simular') {
+    @if (sim.modo() !== 'exercicios') {
       <os-panel title="Arbitração">
         <label class="campo">Método
           <select class="form-control" aria-label="Método de arbitração" [ngModel]="sim.metodo()" (ngModelChange)="sim.metodo.set($event)">

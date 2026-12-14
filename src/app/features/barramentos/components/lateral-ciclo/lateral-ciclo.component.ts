@@ -13,7 +13,7 @@ import { CicloService } from '../../services/ciclo.service';
     .erro { color: var(--err); font-size: 12px; margin: 6px 0 0; }
   `],
   template: `
-    @if (sim.modo() === 'simular') {
+    @if (sim.modo() !== 'exercicios') {
       <os-panel title="Transferência">
         <label class="campo">Operação
           <select class="form-control" aria-label="Operação" [ngModel]="sim.operacao()" (ngModelChange)="sim.operacao.set($event)">

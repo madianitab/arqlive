@@ -16,7 +16,7 @@ import { PipelineService } from '../../services/pipeline.service';
   `],
   template: `
     <div class="sim-config">
-      @if (sim.modo() === 'simular') {
+      @if (sim.modo() !== 'exercicios') {
         <os-panel title="Exemplos">
           <select class="form-control" aria-label="Exemplo" [ngModel]="sim.exemplo()" (ngModelChange)="sim.carregarExemplo($event)">
             @if (!sim.exemplo()) { <option value="">(seu programa)</option> }

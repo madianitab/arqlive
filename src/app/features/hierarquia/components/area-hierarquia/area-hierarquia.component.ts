@@ -1,3 +1,4 @@
+import { AnimacaoHierarquiaComponent } from '../animacao-hierarquia/animacao-hierarquia.component';
 import { Component } from '@angular/core';
 import { OsStatComponent } from 'src/app/ui/stat/stat.component';
 import { QuizExerciciosComponent } from '../../../comum/components/quiz-exercicios/quiz-exercicios.component';
@@ -8,7 +9,7 @@ import { HierarquiaService } from '../../services/hierarquia.service';
 @Component({
   selector: 'app-area-hierarquia',
   standalone: true,
-  imports: [OsStatComponent, QuizExerciciosComponent],
+  imports: [AnimacaoHierarquiaComponent, OsStatComponent, QuizExerciciosComponent],
   templateUrl: './area-hierarquia.component.html',
   styleUrls: ['../../../../ui/styles/sim-viz.css', './area-hierarquia.component.css'],
 })

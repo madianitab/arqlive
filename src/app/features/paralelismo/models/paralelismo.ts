@@ -81,6 +81,17 @@ export function emitir(prog: Instr[], largura: number, modo: Emissao, janela = 8
 
 // ───────────── 2) Condição de corrida ─────────────
 
+export interface PassoCorrida {
+  passo: string;
+  /** Valor do contador na memória depois do passo. */
+  contador: number;
+  /** Thread (0-based) que executou o passo e o passo dela (0 = LOAD, 1 = ADD, 2 = STORE). */
+  thread: number;
+  etapa: number;
+  /** Registrador de cada thread depois do passo. */
+  regs: number[];
+}
+
 export interface ResultadoCorrida {
   /** Valores finais possíveis do contador, ordenados. */
   valores: number[];
@@ -88,7 +99,7 @@ export interface ResultadoCorrida {
   contagem: Record<number, number>;
   totalIntercalacoes: number;
   /** Uma intercalação que gera o menor valor, mostrada passo a passo. */
-  exemplo: { passo: string; contador: number }[];
+  exemplo: PassoCorrida[];
 }
 
 /**
@@ -99,7 +110,7 @@ export function corrida(threads: number, usaTrava: boolean, valorInicial = 0): R
   if (!Number.isInteger(threads) || threads < 2 || threads > 3) throw new ErroParalelismo('Use 2 ou 3 threads.');
   const contagem: Record<number, number> = {};
   let total = 0;
-  let pior: { passo: string; contador: number }[] = [];
+  let pior: PassoCorrida[] = [];
   let piorValor = Infinity;
 
   const sequencias: number[][] = [];
@@ -123,12 +134,12 @@ export function corrida(threads: number, usaTrava: boolean, valorInicial = 0): R
     let mem = valorInicial;
     const reg: number[] = new Array(threads).fill(0);
     const passo: number[] = new Array(threads).fill(0);
-    const log: { passo: string; contador: number }[] = [];
+    const log: PassoCorrida[] = [];
     for (const t of seq) {
       const k = passo[t] ?? 0;
-      if (k === 0) { reg[t] = mem; log.push({ passo: `T${t + 1}: LOAD (lê ${mem})`, contador: mem }); }
-      else if (k === 1) { reg[t] = (reg[t] ?? 0) + 1; log.push({ passo: `T${t + 1}: ADD (calcula ${reg[t]})`, contador: mem }); }
-      else { mem = reg[t] ?? 0; log.push({ passo: `T${t + 1}: STORE (grava ${mem})`, contador: mem }); }
+      if (k === 0) { reg[t] = mem; log.push({ passo: `T${t + 1}: LOAD (lê ${mem})`, contador: mem, thread: t, etapa: 0, regs: [...reg] }); }
+      else if (k === 1) { reg[t] = (reg[t] ?? 0) + 1; log.push({ passo: `T${t + 1}: ADD (calcula ${reg[t]})`, contador: mem, thread: t, etapa: 1, regs: [...reg] }); }
+      else { mem = reg[t] ?? 0; log.push({ passo: `T${t + 1}: STORE (grava ${mem})`, contador: mem, thread: t, etapa: 2, regs: [...reg] }); }
       passo[t] = k + 1;
     }
     total++;

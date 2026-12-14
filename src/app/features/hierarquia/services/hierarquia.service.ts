@@ -1,7 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { NIVEIS_PADRAO, NivelMemoria, capacidade, formatarBytes, larguraBandaMBs, tempoMedioHierarquia, tempoTransferencia, transferenciasDDR, validarCapacidade, validarNiveis } from '../models/hierarquia';
 
-export type ModoHierarquia = 'simular' | 'exercicios';
+export type ModoHierarquia = 'simular' | 'exercicios' | 'animacao';
 
 @Injectable()
 export class HierarquiaService {

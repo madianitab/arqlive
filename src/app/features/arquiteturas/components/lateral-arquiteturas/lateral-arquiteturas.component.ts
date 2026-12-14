@@ -14,7 +14,7 @@ import { ArquiteturasService } from '../../services/arquiteturas.service';
     .mono { font-family: var(--f-mono); }
   `],
   template: `
-    @if (sim.modo() === 'simular') {
+    @if (sim.modo() !== 'exercicios') {
       <os-panel title="Expressão">
         <label class="campo">Exemplos
           <select class="form-control" aria-label="Exemplo" [ngModel]="''" (ngModelChange)="$event && sim.expressao.set($event)">

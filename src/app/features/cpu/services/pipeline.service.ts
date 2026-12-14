@@ -1,7 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { EXEMPLOS_PIPELINE, ErroPipeline, PoliticaDesvio, lerPrograma, simularPipeline, tempoMulticore, tempoPipeline, tempoSemPipeline } from '../models/pipeline';
 
-export type ModoPipeline = 'simular' | 'exercicios';
+export type ModoPipeline = 'simular' | 'exercicios' | 'animacao';
 
 @Injectable()
 export class PipelineService {
