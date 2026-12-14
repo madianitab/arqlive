@@ -7,12 +7,16 @@ import { ExecutorAssemblyComponent } from './features/assembly/executor/componen
 import { ExerciciosAssemblyComponent } from './features/assembly/exercicios/components/exercicios-assembly/exercicios-assembly.component';
 import { TradutorCComponent } from './features/assembly/tradutor/components/tradutor-c/tradutor-c.component';
 import { HomeCicloComponent } from './features/assembly/ciclo/components/home-ciclo/home-ciclo.component';
+import { HomePortasComponent } from './features/logica/components/home-portas/home-portas.component';
 import { HomeAssemblyComponent } from './features/assembly/simulador/components/home-assembly/home-assembly.component';
 
 const routes: Routes = [
   { path: '', component: LandingComponent, pathMatch: 'full' },
   { path: 'simulacoes', component: SimulacoesComponent },
   { path: 'brandkit', component: BrandkitComponent },
+
+  // Lógica digital
+  { path: 'logica/portas', component: HomePortasComponent },
 
   // CPU
   { path: 'cpu/ciclo', component: HomeCicloComponent },

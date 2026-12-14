@@ -13,11 +13,14 @@ O **Laboratório** (`#/simulacoes`) mostra os módulos agrupados por assunto, na
 | Memória | Hierarquia de memória · Cache |
 | Barramentos | Endereço, dados e controle · Tipos de barramento |
 
+**Lógica digital** (novo assunto, vem logo depois dos níveis da máquina): no módulo *Portas lógicas* o aluno escreve uma expressão (`A & B | !C`, `A NAND B`, `A ^ B`…, até 6 variáveis) ou monta pela tabela-verdade, vê o circuito em SVG (clica nas entradas e os fios acendem), a tabela-verdade, o diagrama de temporização, o circuito refeito só com NAND ou só com NOR e a expressão simplificada (Quine–McCluskey). O modo *Exercícios* traz perguntas conferidas automaticamente (contextos como alarme e portão, De Morgan, simplificação). O componente de exercícios é compartilhado (`features/comum`) e será reaproveitado pelos próximos módulos.
+
 Módulos prontos:
 
 | Assunto | Modo | Rota | Pasta |
 |---|---|---|---|
 | Assembly | Simulador de Assembly (passo a passo) | `#/assembly/simulador` | `src/app/features/assembly/simulador` |
+| Lógica digital | Portas lógicas (expressão booleana → circuito, tabela-verdade clicável, diagrama de temporização, portas universais NAND/NOR, simplificação por Quine–McCluskey, teoremas e De Morgan; modo Exercícios com conferência) | `#/logica/portas` | `src/app/features/logica` |
 | CPU | Ciclo de instrução (busca, decodificação e execução em micro-operações, com programas fixos) | `#/cpu/ciclo` (o endereço antigo `#/assembly/ciclo` redireciona) | `src/app/features/assembly/ciclo` |
 | Assembly | Executor Assembly (executa e mostra o resultado e o C++ equivalente, sem registradores, com `for` e `while`) | `#/assembly/executor` | `src/app/features/assembly/executor` |
 | Assembly | Tradutor C → Assembly (escreve em C/C++ e vê o Assembly simplificado correspondente) | `#/assembly/tradutor` | `src/app/features/assembly/tradutor` |

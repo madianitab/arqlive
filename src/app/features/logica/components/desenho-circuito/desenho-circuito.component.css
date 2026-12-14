@@ -1,0 +1,27 @@
+:host { display: block; }
+.circ { width: 100%; height: auto; display: block; font-family: var(--f-mono); }
+.fio { fill: none; stroke: var(--text-3); stroke-width: 1.8; stroke-linejoin: round; }
+.fio.on { stroke: var(--a); }
+
+.porta path, .porta circle { fill: var(--surface); stroke: var(--text-2); stroke-width: 1.8; }
+.porta path:nth-of-type(1) { fill: var(--surface); }
+.porta.on path, .porta.on circle { stroke: var(--a); }
+.porta.on path:first-of-type { fill: var(--a-soft); }
+.rot { font-size: 10px; font-weight: 700; fill: var(--text-2); }
+.porta.on .rot { fill: var(--a-deep); }
+
+.entrada rect { fill: var(--surface-2); stroke: var(--text-3); stroke-width: 1.6; }
+.entrada .valor { text-anchor: middle; font-size: 14px; font-weight: 700; fill: var(--text-2); }
+.entrada .nome { text-anchor: middle; font-size: 11px; font-weight: 600; fill: var(--text-3); }
+.entrada.on rect { fill: var(--a); stroke: var(--a); }
+.entrada.on .valor { fill: #fff; }
+.entrada:not(.fixa) { cursor: pointer; }
+.entrada:not(.fixa):hover rect { stroke: var(--a); }
+.entrada:focus-visible rect { stroke: var(--a); stroke-width: 3; }
+.entrada:focus { outline: none; }
+
+.lampada circle { fill: var(--surface-2); stroke: var(--text-3); stroke-width: 1.8; }
+.lampada .valor { text-anchor: middle; font-size: 12px; font-weight: 700; fill: var(--text-2); }
+.lampada .nome { text-anchor: middle; font-size: 11px; font-weight: 700; fill: var(--text-3); }
+.lampada.on circle { fill: var(--a); stroke: var(--a); filter: drop-shadow(0 0 6px var(--phos-glow)); }
+.lampada.on .valor { fill: #fff; }

@@ -6,7 +6,7 @@
 import { BadgeVariant } from '../../ui/badge/badge.component';
 import { CardIconVariant } from '../../ui/card-icon/card-icon.component';
 
-export type IdAssunto = 'niveis' | 'cpu' | 'memoria' | 'barramentos' | 'assembly';
+export type IdAssunto = 'niveis' | 'logica' | 'cpu' | 'memoria' | 'barramentos' | 'assembly';
 
 export interface Modulo {
   titulo: string;
@@ -44,6 +44,23 @@ export const ASSUNTOS: Assunto[] = [
         tipo: SIMULADOR,
         icone: ['M4 6h16', 'M6 10h12', 'M8 14h8', 'M10 18h4'],
         variante: 'info',
+      },
+    ],
+  },
+  {
+    id: 'logica',
+    nome: 'Lógica digital',
+    descricao: 'Portas lógicas, expressões booleanas, tabela-verdade e circuitos combinacionais e sequenciais.',
+    icone: ['M3 8h6M3 16h6', 'M9 5h4a7 7 0 0 1 0 14H9z', 'M20 12h2'],
+    variante: 'warn',
+    modulos: [
+      {
+        titulo: 'Portas lógicas',
+        descricao: 'Escreva uma expressão booleana e veja o circuito, a tabela-verdade e a versão simplificada. Com exercícios.',
+        rota: '/logica/portas',
+        tipo: { texto: 'simulador', variante: 'a' },
+        icone: ['M3 8h6M3 16h6', 'M9 5h4a7 7 0 0 1 0 14H9z', 'M20 12h2'],
+        variante: 'warn',
       },
     ],
   },

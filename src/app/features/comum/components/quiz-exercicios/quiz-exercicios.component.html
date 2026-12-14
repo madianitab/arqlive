@@ -1,0 +1,64 @@
+<div class="viz">
+  <div class="viz-stats">
+    <os-stat label="Respondidas" [value]="feitas()" [hint]="'de ' + perguntas().length"></os-stat>
+    <os-stat label="Certas" [value]="certasConferidas()" [hint]="'de ' + feitas() + ' conferidas'" [accent]="feitas() > 0 && certasConferidas() === feitas()"></os-stat>
+  </div>
+
+  <div class="quiz-acoes">
+    <button type="button" class="q-btn primario" (click)="conferirTudo()"><i class="fa-solid fa-check-double"></i> Conferir tudo</button>
+    <button type="button" class="q-btn" (click)="recomecar()"><i class="fa-solid fa-rotate-left"></i> Recomeçar</button>
+  </div>
+
+  @for (t of temas(); track t) {
+    <div class="viz-label">{{ t }}</div>
+    @for (p of doTema(t); track p.id) {
+      <article class="perg" [attr.data-estado]="estado(p)">
+        <p class="perg-enun">{{ p.enunciado }}</p>
+        @if (p.contexto) { <pre class="perg-ctx">{{ p.contexto }}</pre> }
+
+        <div class="perg-resp">
+          @switch (p.tipo) {
+            @case ('escolha') {
+              <div class="opcoes" role="radiogroup" [attr.aria-label]="p.enunciado">
+                @for (o of $any(p).opcoes; track $index) {
+                  <label class="opcao"><input type="radio" [name]="p.id" [checked]="respostas()[p.id] === $index" (change)="responder(p.id, $index)" /> {{ o }}</label>
+                }
+              </div>
+            }
+            @case ('bits') {
+              <input type="text" inputmode="numeric" autocomplete="off" placeholder="ex.: 0 1 1 0" [attr.aria-label]="'Resposta: ' + p.enunciado"
+                     [ngModel]="respostas()[p.id] ?? ''" (ngModelChange)="responder(p.id, $event)" (keydown.enter)="conferir(p)" />
+            }
+            @case ('numero') {
+              <input type="text" inputmode="decimal" autocomplete="off" placeholder="número" [attr.aria-label]="'Resposta: ' + p.enunciado"
+                     [ngModel]="respostas()[p.id] ?? ''" (ngModelChange)="responder(p.id, $event)" (keydown.enter)="conferir(p)" />
+              @if ($any(p).unidade) { <span class="unid">{{ $any(p).unidade }}</span> }
+            }
+            @case ('verificada') {
+              <input type="text" class="amplo" autocomplete="off" spellcheck="false" [placeholder]="$any(p).placeholder ?? 'sua resposta'" [attr.aria-label]="'Resposta: ' + p.enunciado"
+                     [ngModel]="respostas()[p.id] ?? ''" (ngModelChange)="responder(p.id, $event)" (keydown.enter)="conferir(p)" />
+            }
+            @default {
+              <input type="text" autocomplete="off" placeholder="resposta" [attr.aria-label]="'Resposta: ' + p.enunciado"
+                     [ngModel]="respostas()[p.id] ?? ''" (ngModelChange)="responder(p.id, $event)" (keydown.enter)="conferir(p)" />
+            }
+          }
+        </div>
+
+        <div class="perg-barra">
+          <button type="button" class="q-btn" (click)="conferir(p)">Conferir</button>
+          @if (p.dica) { <button type="button" class="q-link" (click)="alternar(dicas, p.id)">{{ dicas()[p.id] ? 'Esconder dica' : 'Dica' }}</button> }
+          <button type="button" class="q-link" (click)="alternar(reveladas, p.id)">{{ reveladas()[p.id] ? 'Esconder resposta' : 'Ver resposta' }}</button>
+          @if (estado(p) === 'ok') { <span class="sel ok"><i class="fa-solid fa-check"></i> Certo</span> }
+          @if (estado(p) === 'err') { <span class="sel err"><i class="fa-solid fa-xmark"></i> Ainda não</span> }
+        </div>
+
+        @if (mensagem(p); as m) { <p class="perg-dica err">{{ m }}</p> }
+        @if (dicas()[p.id] && p.dica) { <p class="perg-dica">{{ p.dica }}</p> }
+        @if (reveladas()[p.id] || estado(p) === 'ok') {
+          <p class="perg-ref"><b>Resposta:</b> <code>{{ resposta(p) }}</code> · {{ p.explicacao }}</p>
+        }
+      </article>
+    }
+  }
+</div>
