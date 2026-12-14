@@ -9,7 +9,7 @@ import { PipelineService } from '../../services/pipeline.service';
   standalone: true,
   imports: [OsStatComponent, QuizExerciciosComponent],
   templateUrl: './area-pipeline.component.html',
-  styleUrls: ['../../../../ui/styles/sim-viz.css', './area-pipeline.component.css'],
+  styleUrls: ['../../../../ui/styles/sim-viz.css', '../../../../ui/styles/sim-config.css', './area-pipeline.component.css'],
 })
 export class AreaPipelineComponent {
   constructor(public sim: PipelineService) {}
