@@ -108,6 +108,13 @@ export const ASSUNTOS: Assunto[] = [
         icone: ['M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4', 'M9 12h6M12 9v6'],
         variante: 'info',
       },
+      {
+        titulo: 'Pipeline e paralelismo',
+        descricao: 'Cinco estágios, hazards de dados e de controle, forwarding, flush, e as fórmulas de pipeline e multicore. Com exercícios.',
+        rota: '/cpu/pipeline',
+        tipo: SIMULADOR,
+        icone: ['M3 6h12M6 12h12M9 18h12'],
+      },
     ],
   },
   {
