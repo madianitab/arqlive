@@ -119,7 +119,8 @@ export const ASSUNTOS: Assunto[] = [
     modulos: [
       {
         titulo: 'Hierarquia de memória',
-        descricao: 'Registradores, cache, memória principal e secundária: tamanho, velocidade e como cada nível conversa com a CPU.',
+        descricao: 'Capacidade e endereçamento, tempo de transferência, tempo médio de acesso em vários níveis e largura de banda da DDR. Com exercícios.',
+        rota: '/memoria/hierarquia',
         tipo: SIMULADOR,
         icone: ['M9 4h6M7 9h10M5 14h14M3 19h18'],
         variante: 'ok',
