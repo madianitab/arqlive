@@ -1,0 +1,28 @@
+.controles { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+.prim { background: var(--a); color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; font-weight: 600; cursor: pointer; }
+.prim:disabled, .chip:disabled { opacity: .45; cursor: default; }
+.chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; color: var(--text); }
+.chip:hover:not(:disabled) { border-color: var(--a); color: var(--a); }
+.end { width: 190px; }
+.erro { color: var(--err); font-size: 13px; margin: 4px 0; }
+.seq { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.item { font: 600 12px var(--f-mono); padding: 3px 7px; border-radius: 6px; border: 1px solid var(--line); color: var(--text-3); background: var(--surface); }
+.item.hit { color: var(--ok); border-color: var(--ok); }
+.item.miss { color: var(--err); border-color: var(--err); }
+.item.atual { outline: 2px solid var(--a); outline-offset: 1px; }
+.veredito { padding: 10px 14px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); margin-bottom: 12px; font-size: 14px; }
+.veredito.hit { border-color: var(--ok); }
+.veredito.miss { border-color: var(--err); }
+.endereco { display: flex; gap: 6px; flex-wrap: wrap; }
+.campo { border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 14px; text-align: center; background: var(--surface); min-width: 90px; }
+.campo .rot { font: 700 11px var(--f-mono); text-transform: uppercase; color: var(--text-3); }
+.campo .bits { font: 700 20px var(--f-mono); letter-spacing: 2px; margin: 2px 0; }
+.campo .n { font-size: 11px; color: var(--text-3); }
+.campo.tag { border-color: var(--info); } .campo.tag .bits { color: var(--info); }
+.campo.ind { border-color: var(--warn); } .campo.ind .bits { color: var(--warn); }
+.campo.off { border-color: var(--ok); } .campo.off .bits { color: var(--ok); }
+.tab { border-collapse: collapse; font-family: var(--f-mono); font-size: 13px; }
+.tab th, .tab td { border: 1px solid var(--line); padding: 4px 12px; text-align: left; }
+.tab thead th { color: var(--text-3); font-size: 12px; }
+.tab tr.vazia td { color: var(--text-3); }
+.tab tr.destaque td { background: var(--a-soft); color: var(--a); font-weight: 700; }

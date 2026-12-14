@@ -126,7 +126,8 @@ export const ASSUNTOS: Assunto[] = [
       },
       {
         titulo: 'Cache',
-        descricao: 'A CPU pede um endereço: acerto ou falha, o bloco subindo da memória e o mapeamento da cache.',
+        descricao: 'A CPU pede um endereço: acerto ou falha, o bloco subindo da memória e o mapeamento da cache. Com exercícios.',
+        rota: '/memoria/cache',
         tipo: SIMULADOR,
         icone: ['M4 7h16v10H4z', 'M8 7v10M12 7v10M16 7v10'],
         variante: 'ok',

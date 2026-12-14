@@ -1,0 +1,71 @@
+@if (sim.modo() === 'exercicios') {
+  <app-quiz-exercicios [perguntas]="perguntas"></app-quiz-exercicios>
+} @else {
+  <div class="viz">
+    @if (sim.erroConfig(); as e) {
+      <p class="erro" role="alert">{{ e }}</p>
+    } @else {
+      <div class="viz-stats">
+        <os-stat label="Acessos" [value]="sim.stats().acessos" [hint]="'de ' + sim.sequencia().length + ' na sequência'"></os-stat>
+        <os-stat label="Acertos" [value]="sim.stats().acertos"></os-stat>
+        <os-stat label="Falhas" [value]="sim.stats().falhas" [hint]="'compuls. ' + sim.stats().porTipo['compulsória'] + ' · capac. ' + sim.stats().porTipo.capacidade + ' · confl. ' + sim.stats().porTipo.conflito"></os-stat>
+        <os-stat label="Taxa de acerto" [value]="taxa()" [hint]="'tempo médio: ' + tma() + ' ciclos'" [accent]="true"></os-stat>
+      </div>
+
+      <section>
+        <div class="viz-label">Acesso à memória · {{ mapeamento() }}</div>
+        <div class="controles">
+          <button type="button" class="prim" (click)="sim.avancar()" [disabled]="sim.terminou()"><i class="fa-solid fa-forward-step"></i> Próximo acesso</button>
+          <button type="button" class="chip" (click)="sim.executarTudo()" [disabled]="sim.terminou()">Executar tudo</button>
+          <button type="button" class="chip" (click)="sim.reiniciar()"><i class="fa-solid fa-rotate-left"></i> Reiniciar</button>
+        </div>
+        <div class="controles novo">
+          <input #novo class="form-control end" type="text" spellcheck="false" placeholder="outro endereço: 37, 0x25…" aria-label="Novo endereço" (keydown.enter)="sim.acessar(novo.value); novo.value = ''" />
+          <button type="button" class="chip" (click)="sim.acessar(novo.value); novo.value = ''">Acessar</button>
+          <button type="button" class="chip" (click)="sim.limparSequencia()">Limpar sequência</button>
+        </div>
+        @if (sim.erroEndereco()) { <p class="erro" role="alert">{{ sim.erroEndereco() }}</p> }
+        <div class="seq" aria-label="Sequência de endereços">
+          @for (p of sim.passos(); track $index; let i = $index) {
+            <span class="item" [class.feito]="i < sim.executados()" [class.atual]="i === sim.executados() - 1" [class.hit]="i < sim.executados() && p.acerto" [class.miss]="i < sim.executados() && !p.acerto">{{ p.endereco }}</span>
+          }
+        </div>
+      </section>
+
+      @if (campos(); as c) {
+        <section>
+          <div class="viz-label">Último acesso: endereço {{ c.endereco }}</div>
+          <div class="veredito" [class.hit]="sim.atual()!.acerto" [class.miss]="!sim.atual()!.acerto">
+            @if (sim.atual()!.acerto) { <b>Acerto (hit)</b> — o bloco {{ c.bloco }} já estava na cache. }
+            @else {
+              <b>Falha (miss) {{ sim.atual()!.falha }}</b> — o bloco {{ c.bloco }} veio da memória principal para o conjunto {{ sim.atual()!.conjunto }}{{ sim.atual()!.substituido !== null ? ', no lugar do bloco ' + sim.atual()!.substituido : '' }}.
+            }
+          </div>
+          <div class="endereco" role="img" [attr.aria-label]="'Endereço ' + c.binario + ' dividido em tag, índice e offset'">
+            <div class="campo tag"><div class="rot">tag</div><div class="bits">{{ c.tag || '—' }}</div><div class="n">{{ c.tagBits }} bits</div></div>
+            @if (c.indiceBits > 0) { <div class="campo ind"><div class="rot">índice</div><div class="bits">{{ c.indice }}</div><div class="n">{{ c.indiceBits }} bits</div></div> }
+            @if (c.offsetBits > 0) { <div class="campo off"><div class="rot">offset</div><div class="bits">{{ c.offset }}</div><div class="n">{{ c.offsetBits }} bits</div></div> }
+          </div>
+          <p class="dica">{{ c.indiceBits === 0 ? 'Sem índice: a cache totalmente associativa compara a tag com todas as linhas.' : 'O índice escolhe o conjunto; a tag é comparada com as linhas dele.' }}</p>
+        </section>
+      }
+
+      <section>
+        <div class="viz-label">Cache ({{ sim.config().linhas }} linhas × {{ sim.config().blocoBytes }} bytes)</div>
+        <div class="viz-scroll">
+          <table class="tab">
+            <thead><tr>@if (muitasVias()) { <th>Conjunto</th><th>Via</th> } @else { <th>Linha</th> }<th>Válida</th><th>Tag</th><th>Bloco</th><th>Endereços guardados</th></tr></thead>
+            <tbody>
+              @for (l of tabela(); track $index) {
+                <tr [class.destaque]="l.destaque" [class.vazia]="!l.valida">
+                  @if (muitasVias()) { <td>{{ l.conjunto }}</td><td>{{ l.via }}</td> } @else { <td>{{ l.conjunto }}</td> }
+                  <td>{{ l.valida ? 1 : 0 }}</td><td>{{ l.tag ?? '' }}</td><td>{{ l.bloco ?? '' }}</td><td>{{ l.faixa }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+  </div>
+}
