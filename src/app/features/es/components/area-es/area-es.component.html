@@ -1,0 +1,53 @@
+@if (sim.modo() === 'exercicios') {
+  <app-quiz-exercicios [perguntas]="perguntas"></app-quiz-exercicios>
+} @else {
+  <div class="viz">
+    @if (sim.erro()) {
+      <p class="erro" role="alert">{{ sim.erro() }}</p>
+    } @else {
+      <section>
+        <div class="viz-label">Linha do tempo da UCP</div>
+        @for (m of sim.metodos(); track m.metodo) {
+          <div class="metodo">
+            <div class="cab">
+              <b>{{ m.nome }}</b>
+              <span>{{ m.total }} ciclos · UCP livre {{ pct(m.fracaoUtil) }}</span>
+            </div>
+            <div class="barra" [style.width.%]="(m.total / sim.escala()) * 100">
+              @for (s of m.segmentos; track $index) {
+                <span class="seg" [attr.data-t]="s.tipo" [style.flex-grow]="s.ciclos" [title]="s.ciclos + ' ciclos'"></span>
+              }
+            </div>
+            <p class="analogia">{{ analogias[m.metodo] }}</p>
+          </div>
+        }
+        <p class="legenda">
+          @for (l of legenda; track l.tipo) { <span class="item"><i class="cor" [attr.data-t]="l.tipo"></i>{{ l.nome }}</span> }
+        </p>
+        <p class="dica">O tempo total é parecido nos três métodos; o que muda é quanto da UCP fica livre para o programa. Com poucas palavras, a preparação do DMA não compensa.</p>
+      </section>
+
+      <div class="viz-stats">
+        @for (m of sim.metodos(); track m.metodo) {
+          <os-stat [label]="nomes[m.metodo]" [value]="m.cpuUtil" unit="ciclos livres" [hint]="'ocupada com E/S: ' + m.cpuOcupada" [accent]="m.metodo === 'dma'"></os-stat>
+        }
+      </div>
+    }
+
+    <section>
+      <div class="viz-label">Transmissão serial assíncrona</div>
+      @if (sim.quadro(); as q) {
+        <div class="quadro">
+          @for (b of q.bits; track $index) {
+            <div class="bit" [attr.data-p]="q.papeis[$index]"><span class="v">{{ b }}</span><span class="r">{{ q.papeis[$index] === 'inicio' ? 'início' : q.papeis[$index] === 'parada' ? 'parada' : 'b' + ($index - 1) }}</span></div>
+          }
+        </div>
+        <p class="conta">Quadro de {{ q.bits.length }} bits para 8 de dado: eficiência de <b>{{ pct(q.eficiencia) }}</b>. O receptor lê o byte <b>{{ sim.lido() }}</b> (os bits de dado saem do menos significativo para o mais).</p>
+        <p class="conta">{{ sim.bytesEnviados() }} bytes a {{ sim.bps() }} bps levam <b>{{ fmt(sim.tempoMs()) }} ms</b>.</p>
+      } @else {
+        <p class="erro" role="alert">O byte vai de 0 a 255.</p>
+      }
+      <p class="dica">Na transmissão síncrona não há bits de início e de parada em cada byte: só a sincronização do começo, por isso é mais eficiente.</p>
+    </section>
+  </div>
+}

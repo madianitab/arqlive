@@ -11,6 +11,7 @@ import { HomeSomadoresComponent } from './features/logica/components/home-somado
 import { HomeCombinacionaisComponent } from './features/logica/components/home-combinacionais/home-combinacionais.component';
 import { HomeSequenciaisComponent } from './features/logica/components/home-sequenciais/home-sequenciais.component';
 import { HomeCacheComponent } from './features/memoria/components/home-cache/home-cache.component';
+import { HomeESComponent } from './features/es/components/home-es/home-es.component';
 import { HomePortasComponent } from './features/logica/components/home-portas/home-portas.component';
 import { HomeAssemblyComponent } from './features/assembly/simulador/components/home-assembly/home-assembly.component';
 
@@ -21,6 +22,7 @@ const routes: Routes = [
 
   // Lógica digital
   { path: 'logica/portas', component: HomePortasComponent },
+  { path: 'barramentos/es', component: HomeESComponent },
   { path: 'memoria/cache', component: HomeCacheComponent },
   { path: 'logica/somadores', component: HomeSomadoresComponent },
   { path: 'logica/combinacionais', component: HomeCombinacionaisComponent },

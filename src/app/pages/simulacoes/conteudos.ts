@@ -142,6 +142,14 @@ export const ASSUNTOS: Assunto[] = [
     variante: 'warn',
     modulos: [
       {
+        titulo: 'Entrada e saída',
+        descricao: 'E/S programada, por interrupção e DMA lado a lado, roubo de ciclo e o quadro da transmissão serial. Com exercícios.',
+        rota: '/barramentos/es',
+        tipo: SIMULADOR,
+        icone: ['M4 12h12M12 7l5 5-5 5', 'M20 5v14'],
+        variante: 'warn',
+      },
+      {
         titulo: 'Endereço, dados e controle',
         descricao: 'Leitura e escrita animadas entre CPU, memória e E/S, sinal por sinal, acompanhando o clock.',
         tipo: SIMULADOR,
