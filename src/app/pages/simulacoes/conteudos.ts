@@ -143,7 +143,8 @@ export const ASSUNTOS: Assunto[] = [
     modulos: [
       {
         titulo: 'Endereço, dados e controle',
-        descricao: 'Leitura e escrita animadas entre CPU, memória e E/S, sinal por sinal, acompanhando o clock.',
+        descricao: 'Leitura e escrita entre CPU, memória e E/S, sinal por sinal, ciclo a ciclo do clock, com ciclos de espera, largura e banda. Com exercícios.',
+        rota: '/barramentos/ciclo',
         tipo: SIMULADOR,
         icone: ['M3 7h18M3 12h18M3 17h18', 'M7 4v16M17 4v16'],
         variante: 'warn',
