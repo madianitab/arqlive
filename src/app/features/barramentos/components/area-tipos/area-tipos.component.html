@@ -1,0 +1,69 @@
+@if (sim.modo() === 'exercicios') {
+  <app-quiz-exercicios [perguntas]="perguntas"></app-quiz-exercicios>
+} @else {
+  <div class="viz">
+    <section>
+      <div class="viz-label">Arbitração {{ sim.metodo() === 'centralizada' ? 'centralizada' : 'distribuída' }}</div>
+      @if (sim.arbitragem(); as a) {
+        <div class="cadeia">
+          @if (sim.metodo() === 'centralizada') { <span class="arbitro">Árbitro</span> }
+          @for (d of sim.dispositivos(); track d.nome) {
+            @if (sim.metodo() === 'centralizada') { <span class="seta">→</span> }
+            <span class="disp" [class.pede]="d.requisita" [class.mestre]="a.mestre === d.nome">
+              {{ d.nome }}
+              @if (sim.metodo() === 'distribuida') { <small>prioridade {{ d.prioridade }}</small> }
+            </span>
+          }
+        </div>
+        <div class="viz-stats">
+          <os-stat label="Mestre agora" [value]="a.mestre ?? '—'" [accent]="a.mestre !== null"></os-stat>
+          <os-stat label="Linhas de requisição" [value]="a.linhasRequisicao" [hint]="sim.metodo() === 'centralizada' ? 'uma, compartilhada' : 'uma por dispositivo'"></os-stat>
+        </div>
+        <p class="conta">Ordem de atendimento: <b>{{ a.ordem.length ? a.ordem.join(' → ') : 'nenhuma requisição' }}</b></p>
+        <p class="dica">
+          @if (sim.metodo() === 'centralizada') {
+            A concessão passa de um dispositivo ao próximo na cadeia: quem está mais perto do árbitro tem prioridade.
+          } @else {
+            Sem árbitro: cada dispositivo tem a própria linha de requisição e um nível de prioridade. Quanto mais dispositivos, mais linhas.
+          }
+        </p>
+      } @else {
+        <p class="erro" role="alert">{{ sim.erroPrioridades() }}</p>
+      }
+    </section>
+
+    <section>
+      <div class="viz-label">Dedicado × multiplexado, palavra a palavra × em bloco</div>
+      @if (sim.erroTransf()) {
+        <p class="erro" role="alert">{{ sim.erroTransf() }}</p>
+      } @else {
+        <table class="tab">
+          <thead><tr><th>Barramento</th><th>Linhas</th><th>1 palavra</th><th>{{ sim.palavras() }} palavras, uma a uma</th><th>{{ sim.palavras() }} palavras, em bloco</th></tr></thead>
+          <tbody>
+            @for (b of sim.barramentos(); track b.nome) {
+              <tr><td class="nome">{{ b.nome }}</td><td>{{ b.linhas }}</td><td>{{ b.porPalavra }}</td><td>{{ b.palavraAPalavra }}</td><td class="ok">{{ b.emBloco }}</td></tr>
+            }
+          </tbody>
+        </table>
+        <p class="dica">Tempos em ciclos de clock. O multiplexado usa menos linhas (custo menor), mas gasta um ciclo a mais por transferência. Em bloco, o mestre pede uma vez e o escravo envia uma palavra por ciclo.</p>
+      }
+    </section>
+
+    <section>
+      <div class="viz-label">Temporização síncrona × assíncrona</div>
+      @if (sim.erroTemp()) {
+        <p class="erro" role="alert">{{ sim.erroTemp() }}</p>
+      } @else {
+        <table class="tab">
+          <thead><tr><th>Escravo</th><th>Responde em</th><th>Síncrono</th><th>Assíncrono</th><th>Termina antes</th></tr></thead>
+          <tbody>
+            @for (t of sim.temporizacao(); track t.nome) {
+              <tr><td class="nome">{{ t.nome }}</td><td>{{ t.tempo }} ns</td><td>{{ t.sincrono }} ns ({{ t.ciclosSincronos }} ciclo{{ t.ciclosSincronos > 1 ? 's' : '' }})</td><td>{{ t.assincrono }} ns</td><td class="ok">{{ t.melhor }}</td></tr>
+            }
+          </tbody>
+        </table>
+        <p class="dica">No síncrono, toda operação leva um número inteiro de ciclos: o escravo rápido fica preso ao ciclo do barramento. No assíncrono, cada escravo leva o tempo de que precisa, mais o handshake de pedido e confirmação.</p>
+      }
+    </section>
+  </div>
+}

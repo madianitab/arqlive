@@ -174,7 +174,8 @@ export const ASSUNTOS: Assunto[] = [
       },
       {
         titulo: 'Tipos de barramento',
-        descricao: 'Barramento único e múltiplos, síncrono e assíncrono, serial e paralelo.',
+        descricao: 'Arbitração do barramento, dedicado e multiplexado, transferência em bloco e temporização síncrona e assíncrona. Com exercícios.',
+        rota: '/barramentos/tipos',
         tipo: SIMULADOR,
         icone: ['M4 8h16M4 16h16', 'M8 5l-4 3 4 3M16 13l4 3-4 3'],
         variante: 'warn',

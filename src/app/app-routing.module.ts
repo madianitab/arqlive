@@ -11,6 +11,7 @@ import { HomeSomadoresComponent } from './features/logica/components/home-somado
 import { HomeCombinacionaisComponent } from './features/logica/components/home-combinacionais/home-combinacionais.component';
 import { HomeSequenciaisComponent } from './features/logica/components/home-sequenciais/home-sequenciais.component';
 import { HomeCacheComponent } from './features/memoria/components/home-cache/home-cache.component';
+import { HomeTiposComponent } from './features/barramentos/components/home-tipos/home-tipos.component';
 import { HomeBarramentoCicloComponent } from './features/barramentos/components/home-ciclo/home-ciclo.component';
 import { HomeHierarquiaComponent } from './features/hierarquia/components/home-hierarquia/home-hierarquia.component';
 import { HomeGpuComponent } from './features/gpu/components/home-gpu/home-gpu.component';
@@ -27,6 +28,7 @@ const routes: Routes = [
   // Lógica digital
   { path: 'logica/portas', component: HomePortasComponent },
   { path: 'barramentos/ciclo', component: HomeBarramentoCicloComponent },
+  { path: 'barramentos/tipos', component: HomeTiposComponent },
   { path: 'memoria/hierarquia', component: HomeHierarquiaComponent },
   { path: 'cpu/gpu', component: HomeGpuComponent },
   { path: 'barramentos/es', component: HomeESComponent },
